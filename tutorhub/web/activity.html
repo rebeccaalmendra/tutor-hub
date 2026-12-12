@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class activity · Tutor Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ecedea;--card:#fff;--ink:#10261c;--muted:#5d6b62;--faint:#97a29a;--line:#e1e5df;--line-strong:#c4cdc5;--fill:#f3f5f2;--fill-2:#e8ece6;
+  --poly:#154734;--poly-dark:#103729;--gold:#bd8b13;--gold-light:#e6bd50;--sage:#eaf1eb;--cream:#fbf5e5;
+  --serif:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;--sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;--ease:cubic-bezier(.32,.72,0,1)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh}
+button,input,textarea{font:inherit;color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 48px}
+.brand{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.mark{width:34px;height:34px;border-radius:50%;background:var(--poly);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-weight:600}
+.brand b{color:var(--ink);font-weight:600}
+.wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;padding:0 48px 48px;max-width:1500px;margin:0 auto}
+.card{background:var(--card);border-radius:22px;padding:30px 32px}
+.dark{background:var(--poly);color:#fff;--muted:rgba(255,255,255,.74);--faint:rgba(255,255,255,.5);--line:rgba(255,255,255,.14);--fill:rgba(255,255,255,.08)}
+.rail{display:flex;flex-direction:column;gap:20px;position:sticky;top:20px;align-self:start}
+.eyebrow{font-size:12px;color:var(--faint);font-weight:500}
+.slist{display:flex;flex-direction:column;margin-top:14px}
+.sitem{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:13.5px;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;cursor:pointer;color:var(--muted)}
+.sitem:first-child{border-top:0}
+.sitem i{font-style:normal;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line-strong);display:grid;place-items:center;font-size:11px}
+.sitem.on{color:#fff;font-weight:600}.sitem.on i{border-color:var(--gold-light);background:var(--gold-light);color:var(--poly-dark)}
+.sitem.done i{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.15)}
+.sitem small{font-size:11.5px;color:var(--faint)}
+.timer{font-family:var(--serif);font-size:56px;font-weight:500;letter-spacing:-.05em;line-height:1;margin:10px 0 4px;font-variant-numeric:tabular-nums}
+.bar{height:4px;background:var(--fill-2);border-radius:4px;overflow:hidden;margin-top:14px}.bar span{display:block;height:100%;background:var(--gold);transition:width .4s var(--ease)}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(44px,5.4vw,84px);letter-spacing:-.05em;line-height:.95}
+h2{font-family:var(--serif);font-weight:500;font-size:40px;letter-spacing:-.045em;line-height:1}
+.sub{color:var(--muted);font-size:15px;line-height:1.55}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.mini{font-size:12px;font-weight:500;padding:5px 11px;border-radius:999px;background:var(--fill-2);color:var(--muted)}
+.main{display:flex;flex-direction:column;gap:24px;min-height:70vh;min-width:0}
+.md{font-size:16px;line-height:1.65}
+.md p{margin:0 0 .8em}.md ul,.md ol{margin:0 0 .8em;padding-left:1.3em}.md li{margin:.25em 0}.md strong{font-weight:650}
+.md blockquote{margin:0 0 .8em;padding:2px 0 2px 16px;border-left:2px solid var(--gold);color:var(--muted)}
+.md table{border-collapse:collapse;margin:.4em 0 1em;font-size:14px}.md td,.md th{border-bottom:1px solid var(--line);padding:8px 14px 8px 0;text-align:left}.md th{color:var(--faint);font-weight:500}
+.md h1,.md h2,.md h3,.md h4{font-family:var(--serif);font-size:20px;letter-spacing:-.03em;margin:1em 0 .4em}
+.md pre{background:var(--fill);border-radius:12px;padding:14px;overflow:auto}
+.q{border-top:1px solid var(--line);padding-top:24px;margin-top:8px;display:flex;flex-direction:column;gap:12px}
+.q > b{font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1.35}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--fill);border-radius:12px;padding:13px 14px;cursor:pointer;font-size:15px;transition:all .2s var(--ease)}
+.opt:hover{border-color:var(--line-strong);background:var(--fill-2)}
+.opt i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--muted)}
+.opt.right{border-color:var(--poly);background:var(--sage)}.opt.right i{background:var(--poly);color:#fff}
+.opt.wrong{border-color:#e9b3a4;background:#fdf1ee}.opt.wrong i{background:#c4533a;color:#fff}
+.fb{border-radius:12px;padding:13px 15px;font-size:14.5px;line-height:1.5;background:var(--cream)}
+.fb.good{background:var(--sage)}
+textarea{width:100%;min-height:120px;resize:vertical;border:1px solid var(--line);background:var(--fill);border-radius:12px;padding:13px 14px;font-size:15px;line-height:1.55;outline:0}
+textarea:focus{border-color:var(--poly);background:#fff}
+.btn{border:1px solid var(--line);background:var(--fill);border-radius:10px;padding:9px 14px;font-size:13.5px;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--fill-2)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.pill{border:1.5px solid var(--ink);background:transparent;border-radius:12px;padding:13px 24px;font-size:14.5px;font-weight:600;cursor:pointer;transition:all .25s var(--ease)}
+.pill.solid{background:var(--poly);border-color:var(--poly);color:#fff}.pill.solid:hover{background:var(--poly-dark)}
+.pill.gold{background:var(--gold-light);border-color:var(--gold-light);color:var(--poly-dark)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:28px}
+.tiny{font-size:12.5px;color:var(--faint)}
+.saved{font-size:12px;color:var(--faint);align-self:flex-end}
+.ans{border-top:1px solid var(--line);padding:14px 0;font-size:14.5px;line-height:1.5}.ans b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.help{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;transform:translateX(105%);transition:transform .4s var(--ease);display:flex;flex-direction:column;z-index:20}
+.help.on{transform:none;box-shadow:-20px 0 60px rgba(16,38,28,.15)}
+.help header{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.msgs{flex:1;overflow:auto;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+.m{max-width:90%;font-size:14.5px;line-height:1.55}
+.m.u{align-self:flex-end;background:var(--poly);color:#fff;border-radius:16px 16px 4px 16px;padding:10px 14px}
+.m.b .md{font-size:14.5px}
+.help form{display:flex;gap:8px;padding:16px 22px;border-top:1px solid var(--line)}
+.help input{flex:1;border:1px solid var(--line);background:var(--fill);border-radius:10px;padding:11px 13px;outline:0}
+.err{max-width:640px;margin:15vh auto;text-align:center;display:flex;flex-direction:column;gap:16px;align-items:center}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.main > .card{animation:rise .4s var(--ease)}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);padding:0 20px 40px}.top{padding:18px 20px}.rail{position:static}.slist{display:none}.timer{font-size:40px}.card{padding:24px}}
+/* workspaces */
+.ws{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.ws-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:var(--fill);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.ws-h b{color:var(--ink);font-weight:600}
+.code{width:100%;min-height:220px;border:0;border-radius:0;background:#0f2a1f;color:#e9f2ec;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;padding:14px 16px;resize:vertical;tab-size:2}
+.code:focus{background:#0f2a1f;border:0}
+.out{background:#fbfcfa;border-top:1px solid var(--line);padding:12px 16px;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;max-height:360px;overflow:auto;color:#21352b}
+.out .e{color:#b3261e}
+.out img{display:block;max-width:100%;margin:8px 0;border-radius:8px;border:1px solid var(--line)}
+.sh{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.sh-bar{display:flex;align-items:center;gap:0;border-bottom:1px solid var(--line)}
+.sh-ref{min-width:76px;padding:9px 12px;font:600 12.5px ui-monospace,Menlo,monospace;border-right:1px solid var(--line);background:var(--fill)}
+.sh-fx{padding:0 10px;font-style:italic;color:var(--faint);font-size:13px}
+.sh-in{flex:1;border:0;outline:0;padding:9px 10px;font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:transparent}
+.sh-tools{display:flex;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--fill);flex-wrap:wrap}
+.sh-tools button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer}
+.sh-tools button:hover{border-color:var(--line-strong)}
+.sh-tools button[data-a=csv]{margin-left:auto}
+.sh-hint{font-size:11.5px;color:var(--faint)}
+.sh-grid{max-height:440px;overflow:auto;outline:0}
+.sh-grid table{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.sh-grid th{position:sticky;top:0;background:#f1f3ef;color:var(--muted);font-weight:500;font-size:11.5px;padding:4px 8px;border:1px solid #e3e7e1;z-index:1;min-width:34px}
+.sh-grid tbody th{position:sticky;left:0;top:auto;z-index:1}
+.sh-grid th.hl{background:#e3ebe4;color:var(--poly)}
+.sh-grid td{border:1px solid #e9ece7;padding:4px 8px;min-width:88px;max-width:180px;height:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:cell}
+.sh-grid td.n{text-align:right}
+.sh-grid td.hd{font-weight:600;background:#fafbf8}
+.sh-grid td.err{color:#b3261e}
+.sh-grid td.in{background:#eef4ef}
+.sh-grid td.cur{outline:2px solid var(--poly);outline-offset:-2px;background:#fff}
+.data-dl{display:flex;flex-direction:column;gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.data-dl a{color:#fff;font-size:13px;font-weight:600}
+.turnin{display:flex;flex-direction:column;gap:14px}
+.turnin input[type=text]{border:1px solid var(--line);background:var(--fill);border-radius:10px;padding:11px 13px;font-size:15px;outline:0}
+.files{display:flex;flex-direction:column;gap:6px;font-size:13px}
+.files div{display:flex;justify-content:space-between;background:var(--fill);border-radius:8px;padding:7px 10px}
+.status{border-radius:12px;padding:12px 14px;background:var(--sage);font-size:14px;line-height:1.5}
+.status.fb{background:var(--cream)}
+</style>
+</head>
+<body>
+<div class="top"><div class="brand"><div class="mark">M</div><div><b id="cName">Class activity</b><br><span id="cSub">Tutor Hub</span></div></div><div style="display:flex;align-items:center;gap:16px"><span class="tiny" id="preview"></span><button class="pill solid" id="fab" style="padding:10px 18px" hidden>Ask Musty the Mustang</button></div></div>
+<div class="wrap" id="app"></div>
+<aside class="help" id="help">
+  <header><div><b>Musty the Mustang</b><div class="tiny">Hints, not answers</div></div><button class="btn ghost" id="helpX">✕</button></header>
+  <div class="msgs" id="msgs"><div class="m b"><div class="md"><p>Stuck? Tell me what you're thinking and I'll nudge you in the right direction.</p></div></div></div>
+  <form id="helpForm"><input id="helpIn" placeholder="Ask about this step…" autocomplete="off"><button class="pill solid" style="padding:10px 16px">Send</button></form>
+</aside>
+<script src="/sheet.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const api = (path, opts = {}) => fetch(path, {...opts, headers: {"Content-Type": "application/json", "X-Tutor-Hub": "1"}});
+function md(src) {
+  const blocks = [];
+  let s = esc(src).replace(/```(\w*)\n?([\s\S]*?)(```|$)/g, (_, l, code) => { blocks.push(`<pre><code>${code}</code></pre>`); return `\u0000${blocks.length - 1}\u0000`; });
+  const inline = t => t.replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>").replace(/(^|\W)_([^_\n]+)_(?=\W|$)/g, "$1<em>$2</em>");
+  const out = []; let list = null;
+  const close = () => { if (list) { out.push(`</${list}>`); list = null; } };
+  const lines = s.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    let m;
+    if (/^\u0000\d+\u0000$/.test(line.trim())) { close(); out.push(line.trim()); continue; }
+    if ((m = line.match(/^(#{1,4})\s+(.*)/))) { close(); out.push(`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`); continue; }
+    if ((m = line.match(/^\s*[-*•]\s+(.*)/))) { if (list !== "ul") { close(); out.push("<ul>"); list = "ul"; } out.push(`<li>${inline(m[1])}</li>`); continue; }
+    if ((m = line.match(/^\s*\d+[.)]\s+(.*)/))) { if (list !== "ol") { close(); out.push("<ol>"); list = "ol"; } out.push(`<li>${inline(m[1])}</li>`); continue; }
+    if ((m = line.match(/^&gt;\s?(.*)/))) { close(); out.push(`<blockquote>${inline(m[1])}</blockquote>`); continue; }
+    if (/^\s*\|.*\|\s*$/.test(line)) {
+      close(); const rows = [];
+      while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) { if (!/^\s*\|[\s:|-]+\|\s*$/.test(lines[i])) rows.push(lines[i]); i++; } i--;
+      out.push("<table>" + rows.map((r, ri) => "<tr>" + r.trim().slice(1, -1).split("|").map(c => ri ? `<td>${inline(c.trim())}</td>` : `<th>${inline(c.trim())}</th>`).join("") + "</tr>").join("") + "</table>");
+      continue;
+    }
+    if (!line.trim()) { close(); out.push(""); continue; }
+    close(); out.push(`<p>${inline(line)}</p>`);
+  }
+  close();
+  return out.join("\n").replace(/\u0000(\d+)\u0000/g, (_, n) => blocks[n]);
+}
+
+const id = location.pathname.split("/").pop();
+const preview = new URLSearchParams(location.search).get("preview") === "1";
+const KEY = "th-act-" + id;
+let D = null, A = null, st = JSON.parse(localStorage.getItem(KEY) || "null") || {step: -1, answers: {}, checked: {}, reflection: "", done: false};
+st.code = st.code || {}; st.out = st.out || {};
+let sheet = null, webR = null, rReady = null, mySub = null, attach = [];
+const student = () => { try { return JSON.parse(localStorage.getItem("th-student")); } catch { return null; } };
+let help = [];
+const save = () => localStorage.setItem(KEY, JSON.stringify(st));
+const totalSteps = () => A.steps.length;
+
+async function init() {
+  const r = await fetch("/api/activity/" + id + (preview ? "?preview=1" : ""));
+  D = await r.json();
+  if (D.error) { $("#app").outerHTML = `<div class="err"><h2>Activity not available.</h2><p class="sub">${esc(D.error)}</p></div>`; return; }
+  A = D.activity;
+  document.title = A.title + " · " + (D.course.code || "Class activity");
+  $("#cName").textContent = (D.course.code || "") + " · " + (D.course.title || "");
+  $("#cSub").textContent = D.course.professor || "Class activity";
+  if (D.status !== "published") $("#preview").textContent = "Preview · students can't see this until it's published";
+  $("#fab").hidden = !D.aiHelp;
+  const me = student();
+  if (me) { const j = await (await fetch(`/api/activity/${id}/submission?student=${encodeURIComponent(me.id)}`)).json(); mySub = j.submission; }
+  if (!localStorage.getItem(KEY + "-started") && !preview && D.status === "published") { localStorage.setItem(KEY + "-started", "1"); api(`/api/activity/${id}/event`, {method: "POST", body: JSON.stringify({kind: "start"})}); }
+  render();
+}
+
+function rail() {
+  const n = totalSteps(), s = st.step;
+  const pct = s < 0 ? 0 : s >= n ? 100 : Math.round(s / n * 100);
+  return `<div class="rail">
+    <div class="card dark"><div class="eyebrow">${s < 0 ? "About" : s >= n ? "Finished" : "Step " + (s + 1) + " of " + n}</div>
+      <div class="timer">${s < 0 ? n + " steps" : s >= n ? "Done" : `${s + 1}<span style="color:var(--faint)"> / ${n}</span>`}</div><div class="tiny">${s < 0 ? "work at your own pace" : s >= n ? "nice work" : esc(A.steps[s].title)}</div>
+      <div class="bar"><span style="width:${pct}%"></span></div>
+      <div class="slist">${A.steps.map((x, i) => `<button class="sitem ${i === s ? "on" : i < s || st.done ? "done" : ""}" data-go="${i}"><i>${i < s || st.done ? "✓" : i + 1}</i><span>${esc(x.title)}</span><small></small></button>`).join("")}
+        <button class="sitem ${s >= n ? "on" : ""}" data-go="${n}"><i>✓</i><span>${D.submit ? "Turn in" : "Wrap-up"}</span><small></small></button></div>
+      ${A.dataset ? `<div class="data-dl"><span class="tiny">Prefer ${A.tool === "r" ? "RStudio" : "Excel"}? Work there and upload your file when you turn in.</span><a href="#" id="dlData">↓ Download the data (CSV)</a></div>` : ""}
+    </div></div>`;
+}
+
+function qHtml(q, key) {
+  const a = st.answers[key], checked = st.checked[key];
+  if (q.type === "choice") {
+    return `<div class="q"><b>${esc(q.prompt)}</b><div class="opts">${q.options.map((o, k) => {
+      const cls = checked && a === k ? (k === q.answer ? "right" : "wrong") : "";
+      return `<button class="opt ${cls}" data-pick="${key}" data-k="${k}"><i>${"ABCDEFGH"[k]}</i><span>${esc(o)}</span></button>`; }).join("")}</div>
+      ${checked ? `<div class="fb ${a === q.answer ? "good" : ""}"><b>${a === q.answer ? "That's it." : "Not quite. Try another option."}</b> ${a === q.answer ? esc(q.feedback) : ""}</div>` : ""}</div>`;
+  }
+  return `<div class="q"><b>${esc(q.prompt)}</b><textarea data-txt="${key}" placeholder="Type your answer…">${esc(a || "")}</textarea>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="btn" data-reveal="${key}">${checked ? "Hide" : "Compare with a strong answer"}</button><span class="saved" data-saved="${key}"></span></div>
+    ${checked ? `<div class="fb good"><b>A strong answer:</b> ${esc(q.feedback)}</div>` : ""}</div>`;
+}
+
+function render() {
+  const n = totalSteps(), s = st.step;
+  let main;
+  if (s < 0) {
+    main = `<div class="card" style="display:flex;flex-direction:column;min-height:70vh">
+      <div class="eyebrow">Class activity${D.course.code ? " · " + esc(D.course.code) : ""}</div>
+      <h1 style="margin:18px 0 22px">${esc(A.title)}</h1>
+      <p style="font-size:21px;line-height:1.4;letter-spacing:-.015em;max-width:720px">${esc(A.hook)}</p>
+      <div class="meta"><span class="mini">About ${A.minutes} min · no time limit</span><span class="mini">${esc(A.format)}</span><span class="mini">${n} steps</span>${D.aiHelp ? '<span class="mini">Musty the Mustang can give hints</span>' : ""}</div>
+      <p class="sub" style="max-width:720px"><b style="color:var(--ink)">You'll practice:</b> ${esc(A.objective)}</p>
+      <div class="nav"><span class="tiny">Your answers save on this device as you go.</span><button class="pill solid" data-go="0">${Object.keys(st.answers).length ? "Continue →" : "Start →"}</button></div></div>`;
+  } else if (s < n) {
+    const x = A.steps[s];
+    main = `<div class="card" style="display:flex;flex-direction:column;min-height:70vh;gap:18px">
+      <div class="eyebrow">Step ${s + 1} of ${n}</div>
+      <h2>${esc(x.title)}</h2>
+      <div class="md">${md(x.body)}</div>
+      ${x.kind === "sheet" && A.tool === "excel" ? `<div id="wsSheet" data-name="${esc(A.title)}"></div>` : ""}
+      ${x.kind === "code" ? codeHtml(s, x) : ""}
+      ${x.questions.map((q, k) => qHtml(q, s + "-" + k)).join("")}
+      <div class="nav"><button class="btn ghost" data-go="${s - 1}">← Back</button><button class="pill solid" data-go="${s + 1}">${s === n - 1 ? "Wrap up →" : "Next step →"}</button></div></div>`;
+  } else {
+    const rows = A.steps.flatMap((x, i) => x.questions.map((q, k) => { const a = st.answers[i + "-" + k]; return a === undefined || a === "" ? "" : `<div class="ans"><b>${i + 1}. ${esc(q.prompt)}</b>${q.type === "choice" ? esc(q.options[a]) : esc(a).replace(/\n/g, "<br>")}</div>`; })).join("");
+    main = `<div class="card" style="display:flex;flex-direction:column;gap:18px">
+      <div class="eyebrow">Wrap-up</div><h2>${st.done ? "Done. Nice work." : "Bring it together."}</h2>
+      <div class="md">${md(A.wrapUp)}</div>
+      <textarea id="refl" placeholder="Your reflection…">${esc(st.reflection)}</textarea>
+      <div class="nav" style="padding-top:8px"><button class="btn ghost" data-go="${n - 1}">← Back</button><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="pill" id="copy">Copy my answers</button>${D.submit ? "" : `<button class="pill solid" id="finish">${st.done ? "Finished ✓" : "Finish activity"}</button>`}</div></div></div>
+      ${D.submit ? turnInHtml() : ""}
+      <div class="card"><div class="eyebrow">Your answers</div>${rows || '<p class="sub" style="margin-top:10px">No answers yet.</p>'}</div>`;
+  }
+  $("#app").innerHTML = rail() + `<div class="main">${main}</div>`;
+  mountSheet();
+}
+
+
+function answersText() {
+  const lines = [A.title, (D.course.code || "") + " · " + new Date().toLocaleDateString(), ""];
+  A.steps.forEach((x, i) => x.questions.forEach((q, k) => { const a = st.answers[i + "-" + k]; if (a !== undefined && a !== "") lines.push(`${i + 1}. ${q.prompt}`, q.type === "choice" ? q.options[a] : a, ""); }));
+  if (st.reflection) lines.push("Reflection", st.reflection);
+  return lines.join("\n");
+}
+
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-go]");
+  if (g) { st.step = Math.max(-1, Math.min(totalSteps(), +g.dataset.go)); save(); render(); window.scrollTo({top: 0, behavior: "smooth"}); return; }
+  const p = e.target.closest("[data-pick]");
+  if (p) { st.answers[p.dataset.pick] = +p.dataset.k; st.checked[p.dataset.pick] = true; save(); render(); return; }
+  const r = e.target.closest("[data-reveal]");
+  if (r) { st.checked[r.dataset.reveal] = !st.checked[r.dataset.reveal]; save(); render(); return; }
+  if (e.target.id === "copy") { navigator.clipboard.writeText(answersText()); e.target.textContent = "Copied ✓"; }
+  if (e.target.id === "finish" && !st.done) {
+    st.done = true; save();
+    if (!preview && D.status === "published") api(`/api/activity/${id}/event`, {method: "POST", body: JSON.stringify({kind: "done"})});
+    render();
+  }
+});
+let saveT;
+document.addEventListener("input", e => {
+  const k = e.target.dataset.txt;
+  if (k) { st.answers[k] = e.target.value; clearTimeout(saveT); saveT = setTimeout(() => { save(); const s = document.querySelector(`[data-saved="${k}"]`); if (s) s.textContent = "Saved"; }, 400); }
+  if (e.target.id === "refl") { st.reflection = e.target.value; save(); }
+  if (e.target.dataset.code != null) { st.code[+e.target.dataset.code] = e.target.value; clearTimeout(saveT); saveT = setTimeout(save, 400); }
+});
+
+/* ---------- spreadsheet ---------- */
+function mountSheet() {
+  const host = $("#wsSheet"); if (!host) return;
+  if (!st.sheet) { st.sheet = Sheet.fromCSV(A.dataset || ""); save(); }
+  sheet = new Sheet(host, {cells: st.sheet, onChange: cells => { st.sheet = cells; save(); }});
+}
+const sheetValues = () => { if (!st.sheet) return null; const tmp = document.createElement("div"); return new Sheet(tmp, {cells: st.sheet}).values().slice(0, 120); };
+
+/* ---------- R ---------- */
+function codeHtml(s, x) {
+  const code = st.code[s] ?? x.starter ?? "", out = st.out[s];
+  return `<div class="ws"><div class="ws-h"><span><b>R</b> · <span id="rStatus">${webR ? "ready" : "starts when you press Run"}</span></span>
+    <span style="display:flex;gap:6px"><button class="btn ghost" data-reset="${s}" style="padding:4px 8px;font-size:12px">Reset code</button><button class="pill solid" data-run="${s}" style="padding:7px 14px;font-size:13px">▶ Run</button></span></div>
+    <textarea class="code" data-code="${s}" spellcheck="false">${esc(code)}</textarea>
+    <div class="out" id="out${s}" ${out ? "" : "hidden"}>${out ? outHtml(out) : ""}</div></div>
+    <span class="tiny">Tip: ⌘/Ctrl + Enter runs the code. All steps share one R session, and the data is in <b>data.csv</b>.</span>`;
+}
+const outHtml = o => (o.text ? `<div class="${o.error ? "e" : ""}">${esc(o.text)}</div>` : "") + (o.images || []).map(src => `<img src="${src}" alt="Plot">`).join("");
+async function startR() {
+  if (rReady) return rReady;
+  rReady = (async () => {
+    const set = t => { const el = $("#rStatus"); if (el) el.textContent = t; };
+    set("starting R… (the first time takes 10-30 seconds)");
+    const {WebR} = await import("https://webr.r-wasm.org/latest/webr.mjs");
+    webR = new WebR();
+    await webR.init();
+    await webR.FS.writeFile("/home/web_user/data.csv", new TextEncoder().encode(A.dataset || ""));
+    // Re-run earlier steps so objects like df exist when a student returns to a later step.
+    for (let i = 0; i < st.step; i++) if (A.steps[i].kind === "code" && st.code[i]) { try { await webR.evalRVoid(st.code[i]); } catch {} }
+    set("ready");
+  })().catch(e => { rReady = null; const el = $("#rStatus"); if (el) el.textContent = "R couldn't start (" + e.message + "). Check the internet connection, or use RStudio and upload your file."; throw e; });
+  return rReady;
+}
+async function runR(s) {
+  const btn = document.querySelector(`[data-run="${s}"]`), out = $("#out" + s);
+  const code = st.code[s] ?? A.steps[s].starter ?? "";
+  btn.disabled = true; btn.textContent = "Running…"; out.hidden = false; out.innerHTML = `<div class="tiny">Running…</div>`;
+  let result = {text: "", images: [], error: false};
+  try {
+    await startR();
+    const shelter = await new webR.Shelter();
+    try {
+      const r = await shelter.captureR(code, {withAutoprint: true, captureStreams: true, captureConditions: false, captureGraphics: {width: 640, height: 420}});
+      result.text = r.output.map(o => o.type === "stderr" ? o.data : o.data).join("\n");
+      result.error = r.output.some(o => o.type === "stderr" && /^Error/.test(o.data));
+      result.images = r.images.map(img => { const c = document.createElement("canvas"); c.width = img.width; c.height = img.height; c.getContext("2d").drawImage(img, 0, 0); return c.toDataURL("image/png"); });
+    } finally { shelter.purge(); }
+  } catch (e) { result = {text: "Error: " + (e.message || e), images: [], error: true}; }
+  if (!result.text && !result.images.length) result.text = "(ran with no output)";
+  st.out[s] = {...result, images: result.images.slice(0, 4)}; save();
+  out.innerHTML = outHtml(st.out[s]); btn.disabled = false; btn.textContent = "▶ Run";
+  const status = $("#rStatus"); if (status && webR) status.textContent = "ready";
+}
+
+/* ---------- turn in ---------- */
+function turnInHtml() {
+  const me = student(), sub = mySub;
+  return `<div class="card turnin" id="turnin"><div class="eyebrow">Turn in</div><h2>${sub ? "Turned in." : "Hand it in."}</h2>
+    ${A.deliverable ? `<p class="sub"><b style="color:var(--ink)">What to turn in:</b> ${esc(A.deliverable)}</p>` : ""}
+    ${sub ? `<div class="status">Turned in ${new Date(sub.submittedAt).toLocaleString()}${sub.attempt > 1 ? ` (version ${sub.attempt})` : ""}${sub.files?.length ? ` with ${sub.files.map(f => esc(f.name)).join(", ")}` : ""}. You can turn in again to replace it.</div>` : ""}
+    ${sub?.feedback ? `<div class="status fb"><b>Feedback from your instructor${sub.feedback.score ? ` · ${esc(sub.feedback.score)}` : ""}</b><br>${esc(sub.feedback.comment).replace(/\n/g, "<br>")}</div>` : ""}
+    <p class="sub">This sends your answers${A.tool === "r" ? ", R code and output" : A.tool === "excel" ? " and your spreadsheet" : ""}${st.reflection ? ", reflection" : ""} to your instructor.</p>
+    <input type="text" id="tiName" placeholder="Your full name" value="${esc(me?.name || "")}">
+    <div><label class="btn" style="cursor:pointer;display:inline-block">Attach files<input type="file" id="tiFiles" multiple hidden></label> <span class="tiny">Optional: ${A.tool === "excel" ? "an .xlsx from Excel" : A.tool === "r" ? "an .R script or report from RStudio" : "any file"}. Up to 5 files, 20 MB total.</span></div>
+    <div class="files" id="tiList">${attach.map((f, i) => `<div><span>${esc(f.name)} · ${Math.ceil(f.size / 1024)} KB</span><a href="#" data-unattach="${i}">Remove</a></div>`).join("")}</div>
+    <div class="nav" style="padding-top:4px"><span class="tiny" id="tiMsg"></span><button class="pill solid" id="tiGo">${sub ? "Turn in again" : "Turn in assignment"}</button></div></div>`;
+}
+const b64 = file => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(",")[1] || ""); fr.onerror = rej; fr.readAsDataURL(file); });
+async function turnIn() {
+  const name = $("#tiName").value.trim(); if (!name) { $("#tiName").focus(); $("#tiMsg").textContent = "Add your name first."; return; }
+  if (attach.reduce((t, f) => t + f.size, 0) > 20 * 1024 * 1024) { $("#tiMsg").textContent = "Files are over 20 MB. Remove one and try again."; return; }
+  let me = student(); if (!me) me = {id: crypto.randomUUID(), name};
+  me.name = name; localStorage.setItem("th-student", JSON.stringify(me));
+  const btn = $("#tiGo"); btn.disabled = true; btn.textContent = "Turning in…";
+  const answers = A.steps.flatMap((x, i) => x.questions.map((q, k) => { const a = st.answers[i + "-" + k]; return {step: i + 1, prompt: q.prompt, answer: a === undefined ? "" : q.type === "choice" ? q.options[a] : a, correct: q.type === "choice" && a !== undefined ? a === q.answer : null}; }));
+  const code = {}, outputs = {};
+  A.steps.forEach((x, i) => { if (x.kind === "code") { code[i + 1] = st.code[i] ?? x.starter ?? ""; if (st.out[i]) outputs[i + 1] = st.out[i]; } });
+  const files = await Promise.all(attach.map(async f => ({name: f.name, data: await b64(f)})));
+  const r = await api(`/api/activity/${id}/submit`, {method: "POST", body: JSON.stringify({student: me.id, name, answers, reflection: st.reflection, code, outputs, sheet: A.tool === "excel" ? st.sheet : null, sheetValues: A.tool === "excel" ? sheetValues() : null, files, keepFiles: !files.length})});
+  const j = await r.json().catch(() => ({error: "Something went wrong. Try again."}));
+  if (j.error) { btn.disabled = false; btn.textContent = "Turn in assignment"; $("#tiMsg").textContent = j.error; return; }
+  attach = []; st.done = true; save();
+  if (!preview) api(`/api/activity/${id}/event`, {method: "POST", body: JSON.stringify({kind: "done"})});
+  mySub = (await (await fetch(`/api/activity/${id}/submission?student=${encodeURIComponent(me.id)}`)).json()).submission;
+  render(); setTimeout(() => $("#turnin")?.scrollIntoView({behavior: "smooth"}), 50);
+}
+document.addEventListener("change", e => { if (e.target.id === "tiFiles") { attach = [...attach, ...e.target.files].slice(0, 5); const name = $("#tiName").value; render(); $("#tiName").value = name; $("#turnin").scrollIntoView(); } });
+document.addEventListener("click", e => {
+  if (e.target.id === "tiGo") turnIn();
+  const u = e.target.closest("[data-unattach]"); if (u) { e.preventDefault(); attach.splice(+u.dataset.unattach, 1); render(); }
+  const run = e.target.closest("[data-run]"); if (run) runR(+run.dataset.run);
+  const rs = e.target.closest("[data-reset]"); if (rs && confirm("Reset this step's code to the starter code?")) { delete st.code[+rs.dataset.reset]; delete st.out[+rs.dataset.reset]; save(); render(); }
+  if (e.target.id === "dlData") { e.preventDefault(); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([A.dataset], {type: "text/csv"})); a.download = "data.csv"; a.click(); }
+});
+document.addEventListener("keydown", e => {
+  const ta = e.target.closest && e.target.closest("textarea.code"); if (!ta) return;
+  if (e.key === "Tab") { e.preventDefault(); const a = ta.selectionStart; ta.setRangeText("  ", a, ta.selectionEnd, "end"); ta.dispatchEvent(new Event("input", {bubbles: true})); }
+  if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); runR(+ta.dataset.code); }
+});
+
+/* Musty the Mustang hints */
+$("#fab").onclick = () => { $("#help").classList.add("on"); $("#helpIn").focus(); };
+$("#helpX").onclick = () => $("#help").classList.remove("on");
+$("#helpForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const text = $("#helpIn").value.trim(); if (!text) return;
+  $("#helpIn").value = "";
+  help.push({role: "user", content: text});
+  const box = $("#msgs");
+  box.insertAdjacentHTML("beforeend", `<div class="m u">${esc(text)}</div><div class="m b"><div class="md">…</div></div>`);
+  const out = box.lastElementChild.querySelector(".md"); box.scrollTop = box.scrollHeight;
+  let student = null; try { student = JSON.parse(localStorage.getItem("th-student")); } catch {}
+  const r = await api("/api/chat", {method: "POST", body: JSON.stringify({courseId: D.course.id, activityId: id, step: Math.max(0, Math.min(st.step, totalSteps() - 1)), student: student?.id, name: student?.name, work: currentWork(), messages: help})});
+  if (!r.ok || !r.body) { out.textContent = "Something went wrong. Try again."; help.pop(); return; }
+  const reader = r.body.getReader(), dec = new TextDecoder(); let reply = "";
+  for (;;) { const {value, done} = await reader.read(); if (done) break; reply += dec.decode(value, {stream: true}); out.innerHTML = md(reply); box.scrollTop = box.scrollHeight; }
+  help.push({role: "assistant", content: reply});
+});
+
+function currentWork() {
+  const s = st.step, x = A.steps[s]; if (!x) return "";
+  if (x.kind === "code") { const o = st.out[s]; return "R code:\n" + (st.code[s] ?? x.starter ?? "") + (o ? "\n\nLast output:\n" + o.text.slice(0, 1500) : ""); }
+  if (x.kind === "sheet" && sheet) { const k = sheet.el.querySelector(".sh-ref").textContent, raw = sheet.input.value; return `Spreadsheet: selected ${k}, contents: ${raw || "(empty)"}`; }
+  return "";
+}
+init();
+</script>
+</body>
+</html>

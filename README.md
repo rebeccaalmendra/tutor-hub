@@ -43,15 +43,39 @@ Pick **Excel assignment** or **R coding assignment** as the activity type and Cl
 
 Samples: **Who's Leaving? Turnover in R** (BUS 497) and **Was the Training Worth It?** (Excel, BUS 3388). Their expected answers are calculated from the datasets.
 
-## Run it
+## Run it on your computer
+
+You need **Python 3.10 or newer** ([python.org](https://www.python.org/downloads/)) and git. It works on Mac and Windows.
+
+**Mac**
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m tutorhub.app            # its own window (pywebview)
-.venv/bin/python -m tutorhub.app --browser  # a browser tab, at http://127.0.0.1:8790
+git clone https://github.com/rebeccaalmendra/tutor-hub.git
+cd tutor-hub
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python -m tutorhub.app
 ```
 
-To turn the tutors on, connect Claude: run `ant auth login` (or set `ANTHROPIC_API_KEY`), then restart. Until then, tutors give preview replies.
+**Windows** (PowerShell)
+
+```powershell
+git clone https://github.com/rebeccaalmendra/tutor-hub.git
+cd tutor-hub
+py -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python -m tutorhub.app
+```
+
+Tutor Hub opens in its own window. Add `--browser` to open it in a browser tab instead (http://127.0.0.1:8790). The first run creates the sample courses and activities.
+
+**Turn on Claude.** Without it, the app runs in preview mode: tutors give placeholder replies and the activity builder uses templates. To connect, run `ant auth login`, or set an `ANTHROPIC_API_KEY` from [console.anthropic.com](https://console.anthropic.com), then restart. Each person uses their own key.
+
+**Good to know**
+
+- Each computer keeps its own data in `data/` (courses, student progress, turned-in work). It isn't in git, so teammates don't share it.
+- The app only answers on this computer (127.0.0.1). Students on other devices can't open its links yet; that needs it hosted on a server.
+- R assignments download webR (about 30 MB) the first time, so they need internet.
 
 ## How it's built
 

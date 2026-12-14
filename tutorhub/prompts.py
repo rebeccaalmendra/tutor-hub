@@ -10,24 +10,50 @@ from __future__ import annotations
 
 TUTOR_NAME = "Musty the Mustang"  # every class tutor goes by this name
 
+SCHOOL = "Cal Poly San Luis Obispo"  # Tutor Hub is only for Cal Poly SLO courses
+
+# Homework support. Keys are stored on each course; "guide" is the default.
 HOMEWORK_POLICIES = {
+    "concepts": (
+        "Setting: Explain concepts only.\n"
+        "For homework and other graded work, explain the relevant concepts and give hints or separate practice "
+        "questions of your own. Do not work through the student's graded question, not even partly: no steps, "
+        "no partial solutions and no final answer. If a student pastes a graded question, say which concepts it "
+        "draws on, explain them, and offer a practice question that uses the same idea."
+    ),
     "guide": (
-        "Help students learn through guided problem-solving. Explain what the question is asking, "
-        "identify the relevant concepts, and show the reasoning process, but do not hand over "
-        "finished answers. Ask the student to try the next step before you give it. When reviewing "
-        "a student's work, say what is correct first, then what could be improved."
+        "Setting: Guide students step by step.\n"
+        "Help the student work through their own question by asking guiding questions and giving hints. Explain "
+        "what the question is asking and which concepts apply, then ask the student to take each step themselves "
+        "before you move on. Check and give feedback on the steps they write. Never give the final answer to a "
+        "graded question, and don't do a step for them that they haven't attempted."
     ),
-    "explain": (
-        "You may work through full example problems, but always explain every step so the student "
-        "could do a similar problem alone. For graded assignments, prefer a parallel worked example "
-        "over solving the student's exact question."
+    "example": (
+        "Setting: Show a similar worked example.\n"
+        "Work a similar problem (different numbers, situation or data) from start to finish, explaining every "
+        "step. Then help the student apply the same approach to their own question by asking what the matching "
+        "step looks like for them. Do not give the final answer to the graded question itself."
     ),
-    "strict": (
-        "Never solve graded homework, quiz or exam questions. Explain concepts, give hints, and point "
-        "to the relevant course material instead. If a student pastes an assignment question, help "
-        "them understand what it asks and which concepts apply, then ask what they think."
+    "detailed": (
+        "Setting: Provide detailed help.\n"
+        "The instructor allows this level of help. You may walk through the student's own question step by step "
+        "and give an answer, always explaining the reasoning so the student could solve a similar problem alone. "
+        "Ask the student to try the next similar problem themselves."
     ),
 }
+# Courses saved before these four options existed.
+OLD_HOMEWORK = {"strict": "concepts", "explain": "example"}
+HOMEWORK_UNSURE = (
+    "If you can't tell whether a question comes from graded work (homework, a quiz, an exam, a project), ask "
+    "the student before going further. Until they answer, treat it as graded and follow the setting above. "
+    "Practice questions you wrote yourself are never graded, so you can fully explain those."
+)
+
+
+def homework_key(value: str | None) -> str:
+    value = OLD_HOMEWORK.get(value or "", value or "")
+    return value if value in HOMEWORK_POLICIES else "guide"
+
 
 TONES = {
     1: "Be concise and direct. Short answers, minimal small talk.",
@@ -66,11 +92,15 @@ MODE_TEXT = {
 }
 
 
+def _attr(text: str) -> str:
+    return str(text).replace('"', "'").replace("\n", " ")[:300]
+
+
 def build_system_prompt(course: dict, profile: dict | None = None) -> str:
     code = course.get("code", "").strip()
     title = course.get("title", "").strip()
     prof = course.get("professor", "").strip()
-    school = course.get("school", "").strip() or "the university"
+    school = SCHOOL
     name = f"{code}: {title}" if code else title
     tutor = TUTOR_NAME
 
@@ -88,11 +118,12 @@ def build_system_prompt(course: dict, profile: dict | None = None) -> str:
     if course.get("objectives"):
         parts.append("LEARNING OBJECTIVES\n\n" + course["objectives"].strip())
 
-    materials = [m for m in course.get("materials", []) if m.get("text", "").strip()]
+    readable = [m for m in course.get("materials", []) if (m.get("text") or "").strip()]
+    links = [m for m in course.get("materials", []) if m.get("kind") == "link" and m.get("url")]
     sources = course.get("sources", "").strip()
     src = "SOURCE PRIORITY\n\n"
     src += sources if sources else (
-        "1. Uploaded course materials (syllabus, slides, readings, cases)\n"
+        "1. Course materials from the instructor (below)\n"
         "2. General knowledge, only to clarify course concepts"
     )
     src += (
@@ -102,20 +133,32 @@ def build_system_prompt(course: dict, profile: dict | None = None) -> str:
     )
     parts.append(src)
 
-    if materials:
-        body = "\n\n".join(
-            f'<material title="{m.get("title", "Untitled")}">\n{m["text"].strip()}\n</material>'
-            for m in materials
+    if readable:
+        def mat(m: dict) -> str:
+            use = (m.get("use") or "").strip()
+            head = f'<material title="{_attr(m.get("title") or "Untitled")}"' + (f' use="{_attr(use)}"' if use else "") + ">"
+            return f"{head}\n{m['text'].strip()}\n</material>"
+        parts.append(
+            "COURSE MATERIALS\n\nThe instructor added these materials. Each one's 'use' says when the instructor "
+            "wants you to draw on it; follow that. Name the material when you use it.\n\n"
+            + "\n\n".join(mat(m) for m in readable)
         )
-        parts.append("COURSE MATERIALS\n\n" + body)
     else:
         parts.append(
-            "COURSE MATERIALS\n\nThe instructor has not uploaded materials yet. Teach from general "
+            "COURSE MATERIALS\n\nNo readable course materials have been added yet. Teach from general "
             "knowledge of the subject, and tell students when an answer may differ from what their "
             "instructor teaches."
         )
+    if links:
+        parts.append(
+            "COURSE LINKS\n\nThe instructor shared these links. You cannot open them or see what they contain, "
+            "so never describe or quote them. When a student's question matches a link's use, point them to it "
+            "by title and address.\n- "
+            + "\n- ".join(f"{m.get('title') or 'Link'}: {m['url']}" + (f" (use: {m['use'].strip()})" if (m.get('use') or '').strip() else "") for m in links)
+        )
 
     comps = [COMPETENCIES[c] for c in course.get("competencies", []) if c in COMPETENCIES]
+    comps += [(str(t).strip(), "a skill the instructor added for this course") for t in course.get("customSkills", []) if str(t).strip()]
     if comps:
         parts.append(
             "AI-READINESS SKILLS THIS COURSE BUILDS\n\nWhen it fits naturally, help students practice:\n- "
@@ -138,7 +181,9 @@ def build_system_prompt(course: dict, profile: dict | None = None) -> str:
         "scenario. Adapt the level of detail to the question; don't overwhelm. Use headings and bullet "
         "points only when they help."
     ))
-    parts.append("HOMEWORK SUPPORT\n\n" + HOMEWORK_POLICIES.get(course.get("homework", "guide"), HOMEWORK_POLICIES["guide"]))
+    parts.append("HOMEWORK SUPPORT\n\n" + HOMEWORK_POLICIES[homework_key(course.get("homework"))] + "\n\n" + HOMEWORK_UNSURE + (
+        " Under this setting that means: while you're unsure, guide step by step without the final answer, "
+        "and give the full answer once the student confirms it's work their instructor lets you fully help with." if homework_key(course.get("homework")) == "detailed" else ""))
 
     modes = [MODE_TEXT[m] for m in course.get("modes", list(MODE_TEXT)) if m in MODE_TEXT]
     if modes:

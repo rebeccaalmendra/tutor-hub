@@ -6,7 +6,6 @@ SEED_COURSES = [
         "code": "BUS 497",
         "title": "People Analytics",
         "professor": "Professor Chase Gharrity",
-        "school": "Cal Poly",
         "tutorName": "Musty the Mustang",
         "color": "#e6bd50",
         "description": (
@@ -36,8 +35,8 @@ SEED_COURSES = [
         ),
         "tone": 3,
         "homework": "guide",
-        "status": "live",
         "competencies": ["analytics", "evaluation", "privacy"],
+        "customSkills": [],
         "activity": {
             "title": "Investigate a workforce question with AI",
             "steps": (
@@ -62,7 +61,6 @@ SEED_COURSES = [
         "code": "BUS 3388",
         "title": "Training, Developing & Managing Employees",
         "professor": "Dr. Addison Maerz",
-        "school": "Cal Poly",
         "tutorName": "Musty the Mustang",
         "color": "#9fd1b4",
         "description": (
@@ -79,8 +77,8 @@ SEED_COURSES = [
         "frameworks": "ADDIE (Analyze, Design, Develop, Implement, Evaluate); Kirkpatrick's four levels of evaluation.",
         "tone": 4,
         "homework": "guide",
-        "status": "live",
         "competencies": ["fluency", "evaluation", "communication"],
+        "customSkills": [],
         "activity": {
             "title": "Critique an AI-assisted training plan",
             "steps": (

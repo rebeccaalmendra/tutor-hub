@@ -127,8 +127,9 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;bac
 .ccard{padding:24px 26px 22px;cursor:pointer;transition:transform .4s var(--ease),box-shadow .4s var(--ease);display:flex;flex-direction:column;gap:12px;min-height:250px}
 .ccard::before{content:"";position:absolute;top:22px;right:22px;width:9px;height:9px;border-radius:50%;background:var(--c,var(--gold))}
 .ccard:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(16,55,41,.35)}
-.ccard .code{font-size:12px;font-weight:500;color:var(--faint)}
-.ccard .ttl{font-family:var(--serif);font-size:34px;line-height:.98;letter-spacing:-.045em;font-weight:500}
+.ccard .code{font-family:var(--serif);font-size:40px;line-height:1;letter-spacing:-.045em;font-weight:600;color:var(--ink)}
+.ccard .ttl{font-size:19px;line-height:1.25;letter-spacing:-.015em;font-weight:500;color:var(--ink);opacity:.78}
+.ccard .acts-n{align-self:flex-start}
 .ccard .meta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:16px;border-top:1px solid var(--line)}
 .avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:600;font-size:15px;color:var(--poly-dark);background:var(--c,var(--gold-light));flex:none}
 .who{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600}
@@ -141,7 +142,8 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;bac
 /* ---------- tutor workspace ---------- */
 .ws{display:grid;grid-template-columns:minmax(260px,320px) 1fr;gap:24px;height:calc(100vh - 150px);min-height:560px}
 .side{padding:26px;display:flex;flex-direction:column;gap:22px;overflow:auto}
-.side .ttl{font-family:var(--serif);font-size:34px;line-height:.98;letter-spacing:-.045em;font-weight:500;margin-top:8px}
+.side .code{font-family:var(--serif);font-size:36px;line-height:1;letter-spacing:-.045em;font-weight:600}
+.side .ttl{font-size:17px;line-height:1.25;font-weight:500;margin-top:8px;opacity:.85}
 .modes{display:flex;flex-direction:column;gap:4px}
 .mode{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px;border:0;background:transparent;text-align:left;cursor:pointer;color:var(--muted);font-size:13.5px;font-weight:500;transition:all .2s var(--ease)}
 .mode:hover{background:var(--fill);color:var(--ink)}
@@ -200,7 +202,8 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;bac
 .card{padding:30px 32px}
 .card-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px;padding-right:20px}
 .trow{display:grid;grid-template-columns:auto 1fr auto auto;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
-.trow .ttl{font-family:var(--serif);font-size:22px;letter-spacing:-.035em;font-weight:500;line-height:1.05;margin:2px 0}
+.trow .code{font-family:var(--serif);font-size:24px;letter-spacing:-.035em;font-weight:600;line-height:1.05}
+.trow .ttl{font-size:15px;font-weight:500;line-height:1.25;margin:3px 0 4px;color:var(--muted)}
 .stat{text-align:right;font-size:12px;color:var(--faint);min-width:84px}
 .stat b{display:block;font-family:var(--serif);font-size:26px;letter-spacing:-.04em;color:var(--ink);font-weight:500}
 .acts{display:flex;gap:6px}
@@ -232,7 +235,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;bac
 textarea.in{resize:vertical;min-height:84px;line-height:1.5}
 select.in{appearance:auto}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.swatches{display:flex;gap:10px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
 .sw{width:28px;height:28px;border-radius:50%;border:2px solid #fff;outline:1px solid var(--line);cursor:pointer;transition:transform .2s}
 .sw:hover{transform:scale(1.08)}
 .sw.on{outline:2px solid var(--poly)}
@@ -248,6 +251,40 @@ select.in{appearance:auto}
 .tg.on{background:var(--on);color:var(--on-ink);border-color:var(--on)}
 input[type=range]{width:100%;accent-color:var(--poly)}
 .scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--faint)}
+.hwbadge{display:inline-block;margin-left:8px;font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--gold-light);color:var(--poly-dark);vertical-align:1px}
+.field .desc{font-size:12.5px;color:var(--muted);margin:-2px 0 4px}
+.custom-sk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.custom-sk .tg{display:inline-flex;gap:8px;align-items:center}
+.custom-sk .tg i{font-style:normal;opacity:.7;cursor:pointer}
+.addrow{display:flex;gap:8px;margin-top:10px}.addrow .in{flex:1}
+.mats{display:flex;flex-direction:column;gap:10px}
+.mat{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px;background:var(--card)}
+.mat-h{display:flex;gap:10px;align-items:center}.mat-h .in{flex:1;font-weight:500}
+.mat .src{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mat .src a{color:var(--ink)}
+.mat .ok{color:var(--poly);font-weight:600}.mat .no{color:#a3541b;font-weight:600}
+.drop{border:1.5px dashed var(--line-strong);border-radius:14px;padding:22px;text-align:center;transition:all .2s}
+.drop.over{border-color:var(--poly);background:var(--sage)}
+.drop .acts{justify-content:center;margin-top:10px;flex-wrap:wrap}
+.notice{font-size:12.5px;line-height:1.5;color:var(--muted);background:var(--fill);border-radius:12px;padding:10px 12px}
+.agroup{margin-top:26px}.agroup:first-child{margin-top:0}
+.agroup-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:8px;border-bottom:1.5px solid var(--ink)}
+.agroup-h h3{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:-.035em}
+.agroup-h h3 span{font-family:var(--sans,inherit);font-size:15px;font-weight:500;color:var(--muted);letter-spacing:0}
+.ins-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.ins-stats div{background:var(--fill);border-radius:12px;padding:12px}.ins-stats b{display:block;font-family:var(--serif);font-size:28px;letter-spacing:-.04em}
+.iq{padding:10px 0;border-top:1px solid var(--line);font-size:13px}.iq b{font-weight:500}
+.iq .track{height:6px;border-radius:4px;background:var(--fill-2);margin:6px 0 4px;overflow:hidden}.iq .track span{display:block;height:100%;background:var(--poly)}
+.iq.low .track span{background:var(--gold)}
+.class-acts{padding:14px 20px 16px;border-bottom:1px solid var(--line)}
+.class-acts .ca-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.class-acts h2{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:-.035em}
+.ca-list{display:flex;gap:10px;overflow-x:auto;padding-bottom:2px}
+.ca{flex:0 0 240px;display:flex;flex-direction:column;gap:6px;text-align:left;text-decoration:none;color:inherit;border:1px solid var(--line);border-left:4px solid var(--c,var(--gold));border-radius:12px;padding:11px 13px;background:var(--card);cursor:pointer;font:inherit;transition:all .2s}
+.ca:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+.ca b{font-size:14px;font-weight:600;line-height:1.25}.ca small{font-size:11.5px;color:var(--muted)}
+.ca .go{font-size:12px;font-weight:600;color:var(--poly);margin-top:auto}
+.gate-err{background:var(--cream);border-radius:12px;padding:14px;font-size:14px;line-height:1.5}
 .later{border:1.5px dashed var(--line-strong);border-radius:14px;padding:22px;text-align:center}
 .later h3{font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:-.03em;margin-bottom:6px}
 .form-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:22px}
@@ -503,6 +540,7 @@ input[type=range]{width:100%;accent-color:var(--poly)}
           <button class="btn ghost" data-go="learn">← All classes</button>
           <div class="acts"><button class="btn ghost" id="newChat">New conversation</button></div>
         </div>
+        <section class="class-acts" id="classActs" aria-label="Class activities"></section>
         <div class="msgs" id="msgs"></div>
         <div class="composer">
           <div class="modetag" id="modeTag"></div>
@@ -519,7 +557,7 @@ input[type=range]{width:100%;accent-color:var(--poly)}
   <section class="view" id="v-teach">
     <div class="head">
       <div><div class="eyebrow">Teacher dashboard</div><h1>Your tutors at a glance.</h1></div>
-      <div style="display:flex;gap:10px"><button class="pill" data-go="activities">Activities</button><button class="pill solid" id="newTutor">+ New tutor</button></div>
+      <div style="display:flex;gap:10px"><button class="btn ghost" id="signOut">Sign out</button><button class="pill" id="allActs">Activities</button><button class="pill solid" id="newTutor">+ New tutor</button></div>
     </div>
     <div class="kpis" id="kpis"></div>
     <div class="dash">
@@ -548,22 +586,19 @@ input[type=range]{width:100%;accent-color:var(--poly)}
             <div class="field"><label>Instructor</label><input class="in" name="professor" placeholder="Professor Gharrity"></div>
           </div>
           <div class="field"><label>Course title</label><input class="in" name="title" placeholder="People Analytics" required></div>
-          <div class="row2">
-            <div class="field"><label>Tutor</label><div class="in" style="background:transparent;border-style:dashed;color:var(--muted)">Musty the Mustang <span class="hint">· every class tutor goes by this name</span></div></div>
-            <div class="field"><label>School</label><input class="in" name="school" placeholder="Cal Poly"></div>
-          </div>
-          <div class="field"><label>Pathway status <span class="hint">from the course pathways map</span></label><select class="in" name="status"><option value="live">Live</option><option value="ready">Ready to add</option><option value="selective">Use selectively</option></select></div>
-          <div class="field"><label>Color</label><div class="swatches" id="swatches"></div></div>
+          <div class="field"><label>Color <span class="hint">shown on the course card and tutor</span></label><div class="swatches" id="swatches"></div></div>
           <div class="field"><label>What the class is about <span class="hint">one or two sentences</span></label><textarea class="in" name="description" rows="3"></textarea></div>
           <div class="field"><label>Learning objectives <span class="hint">one per line</span></label><textarea class="in" name="objectives" rows="4" placeholder="- Frame an HR problem as an analytics question"></textarea></div>
         </div>
 
         <div class="pane" data-pane="1">
-          <div class="field"><label>Homework help</label><div class="opts" id="hwOpts"></div></div>
+          <div class="field"><label>Homework support</label><div class="desc">Choose how the AI should help students work through homework and other graded assignments.</div><div class="opts" id="hwOpts"></div></div>
           <div class="field"><label>Study modes students can use</label><div class="toggles" id="modeToggles"></div></div>
           <div class="field"><label>Tone</label><input type="range" min="1" max="5" step="1" name="tone"><div class="scale"><span>Concise</span><span>Balanced</span><span>Extra patient</span></div></div>
           <div class="field"><label>Frameworks to teach with <span class="hint">optional</span></label><textarea class="in" name="frameworks" rows="3" placeholder="e.g. ADDIE; Kirkpatrick's four levels"></textarea></div>
-          <div class="field"><label>AI-readiness skills this course builds <span class="hint">from the project's competency framework</span></label><div class="toggles" id="compToggles"></div></div>
+          <div class="field"><label>AI-readiness skills this course builds <span class="hint">pick any, and add your own</span></label><div class="toggles" id="compToggles"></div>
+            <div class="custom-sk" id="customSk"></div>
+            <div class="addrow"><input class="in" id="skIn" maxlength="80" placeholder="Add your own skill, e.g. Writing effective prompts"><button type="button" class="btn" id="skAdd">+ Add skill</button></div></div>
           <div class="field"><label>Course activity <span class="hint">optional; students start it from the study screen</span></label><input class="in" name="activityTitle" placeholder="e.g. Critique an AI-assisted training plan"><textarea class="in" name="activitySteps" rows="4" placeholder="1. Choose a job role and skill gap&#10;2. Write learning objectives&#10;3. …" style="margin-top:8px"></textarea></div>
           <div class="field"><label>Conversation starters <span class="hint">one per line, shown to students</span></label><textarea class="in" name="starters" rows="3"></textarea></div>
         </div>
@@ -571,9 +606,11 @@ input[type=range]{width:100%;accent-color:var(--poly)}
         <div class="pane" data-pane="2">
           <div class="field"><label>Source priority <span class="hint">what the tutor trusts first, one per line</span></label><textarea class="in" name="sources" rows="5" placeholder="1. Required textbook&#10;2. Lecture slides&#10;3. Syllabus&#10;4. General knowledge"></textarea></div>
           <div class="field"><label>Extra rules <span class="hint">optional</span></label><textarea class="in" name="rules" rows="3" placeholder="e.g. Always explain R code line by line."></textarea></div>
-          <div class="later">
-            <h3>Course materials</h3>
-            <div class="sub">Syllabus, slides, readings and cases go here in the next setup step. Until then the tutor teaches from general knowledge and tells students so.</div>
+          <div class="field"><label>Course materials <span class="hint">readings, slides, syllabus, cases</span></label>
+            <div class="notice" id="matNotice"></div>
+            <div class="mats" id="mats"></div>
+            <div class="drop" id="drop"><b>Drag and drop files here</b><div class="tiny" style="margin-top:4px">PDF, Word (.docx), PowerPoint (.pptx), text, Markdown or CSV · up to 20 MB each</div>
+              <div class="acts"><label class="btn" style="cursor:pointer">Choose files<input type="file" id="matFile" multiple hidden></label><button type="button" class="btn ghost" id="matLink">+ Add a link</button></div></div>
           </div>
           <div class="field"><label>Every tutor follows these boundaries</label><div id="edRules"></div></div>
           <div class="sub" style="font-size:12.5px">Every tutor also reminds students not to share confidential or personal data, to verify important claims, and never invents course policies or due dates.</div>
@@ -599,10 +636,10 @@ input[type=range]{width:100%;accent-color:var(--poly)}
   <!-- ACTIVITIES -->
   <section class="view" id="v-activities">
     <div class="head">
-      <div><div class="eyebrow">Activity builder</div><h1>Activities, built for you.</h1><p class="sub" style="margin-top:12px;max-width:560px">Drop in the week's materials and the skill you want students to practice. Musty the Mustang asks a few questions, then designs the whole activity.</p></div>
+      <div><div class="eyebrow">Activity builder</div><h1>Activities, by course.</h1><p class="sub" style="margin-top:12px;max-width:560px">Drop in the week's materials and the skill you want students to practice. Musty the Mustang asks a few questions, then designs the whole activity.</p></div>
       <div style="display:flex;gap:10px"><button class="pill" data-go="teach">← Dashboard</button><button class="pill solid" id="newAct">+ New activity</button></div>
     </div>
-    <section class="card glass"><div class="card-h"><h2>Your activities</h2><span class="tiny" id="actCount"></span></div><div class="alist" id="actList"></div></section>
+    <section class="card glass"><div class="card-h"><h2>Your activities</h2><span class="tiny" id="actCount"></span></div><div class="filters" id="actFilters" style="flex-wrap:wrap"></div><div id="actList"></div></section>
   </section>
 
   <!-- ACTIVITY BUILDER -->
@@ -668,6 +705,7 @@ input[type=range]{width:100%;accent-color:var(--poly)}
       <section class="card glass" id="avStudent"></section>
       <div class="acol">
         <section class="card glass dark" id="avShare"></section>
+        <section class="card glass" id="avIns"></section>
         <section class="card glass" id="avSubs" hidden></section>
         <section class="card glass" id="avRevise"></section>
         <section class="card glass guide" id="avGuide"></section>
@@ -711,7 +749,11 @@ input[type=range]{width:100%;accent-color:var(--poly)}
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const api = (path, opts = {}) => fetch(path, {...opts, headers: {"Content-Type": "application/json", "X-Tutor-Hub": "1", ...(opts.headers || {})}});
+async function api(path, opts = {}) {
+  const r = await fetch(path, {...opts, headers: {"Content-Type": "application/json", "X-Tutor-Hub": "1", ...(opts.headers || {})}});
+  if (r.status === 401 && !path.startsWith("/api/teacher/")) { S.teacher = false; teacherGate("teach"); }  // signed out on the server
+  return r;
+}
 
 const MODES = {
   ask:        {label: "Ask anything", icon: "?",  hint: ""},
@@ -726,15 +768,21 @@ const MODES = {
   review:     {label: "Review weak spots", icon: "↻", hint: "Quick questions on the topics you're working on.", hidden: true},
 };
 const HW = {
-  guide:   ["Guide, don't solve", "Walks through the reasoning and asks the student to take the next step. Recommended."],
-  explain: ["Worked examples", "Can work full examples, explaining every step, preferring a parallel problem for graded work."],
-  strict:  ["Concepts only", "Never touches graded questions; explains concepts and gives hints instead."],
+  concepts: ["Explain concepts only", "Explains relevant concepts and provides hints or separate practice questions. Does not work through the student's graded question."],
+  guide:    ["Guide students step by step", "Helps students work through their own question by asking guiding questions and providing hints. Encourages the student to complete each step without giving the final answer.", "Recommended"],
+  example:  ["Show a similar worked example", "Explains a similar problem from start to finish, then helps the student apply the same approach to their own question. Does not provide the final answer to the graded question."],
+  detailed: ["Provide detailed help", "Can walk through the student's own question step by step and provide an answer, with an explanation of the reasoning. Best used when the instructor allows this level of assistance."],
 };
+const hwKey = k => ({strict: "concepts", explain: "example"})[k] || (HW[k] ? k : "guide");  // older saved choices
 const TUTOR = "Musty the Mustang"; // every class tutor goes by this name
-const STATUS = {live: "Live", ready: "Ready to add", selective: "Use selectively"};
+const TEACHER_VIEWS = ["teach", "edit", "insights", "activities", "build", "actview"];
 let P = null; // project content (project.json)
 const compTitle = id => P?.competencies.find(c => c.id === id)?.title || id;
-const COLORS = ["#e6bd50", "#9fd1b4", "#f3e3b5", "#6fbf94", "#f4f1e6", "#c9a646"];
+// Course colors. The first six are the originals; the rest sit well next to Cal Poly green and gold.
+const COLOR_NAMES = {"#e6bd50": "Gold", "#9fd1b4": "Mint", "#f3e3b5": "Cream", "#6fbf94": "Green", "#f4f1e6": "Sand", "#c9a646": "Old gold",
+  "#7fb8b0": "Teal", "#9dbfe0": "Sky", "#8fa6c9": "Slate blue", "#c3b3e0": "Lavender", "#dba9c4": "Rose", "#e9a693": "Coral",
+  "#f2c08f": "Apricot", "#b9cc87": "Olive", "#cdb89a": "Clay", "#b8c4c2": "Stone"};
+const COLORS = Object.keys(COLOR_NAMES);
 
 let S = {courses: [], stats: {}, activity: {}, connected: false};
 let current = null, mode = "ask", busy = false;
@@ -771,6 +819,7 @@ function md(src) {
 /* ---------- routing ---------- */
 function go(view, push = true) {
   if (view === "tutor" && !current) view = "learn";
+  if (TEACHER_VIEWS.includes(view) && !S.teacher) { if (!$(".view.on")) go("home", false); return teacherGate(view); }
   $$(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + view));
   const nav = {tutor: "learn", edit: "teach", insights: "teach", activities: "teach", build: "teach", actview: "teach"}[view] || view;
   $$("[data-go]").forEach(a => a.classList.toggle("on", a.dataset.go === nav && !a.classList.contains("pill") && !a.classList.contains("btn")));
@@ -791,7 +840,7 @@ document.addEventListener("click", e => {
 async function load() {
   const r = await api("/api/state");
   S = await r.json();
-  S.courses.forEach(c => c.tutorName = TUTOR);
+  S.courses.forEach(c => { c.tutorName = TUTOR; c.homework = hwKey(c.homework); c.customSkills = c.customSkills || []; });
   $("#connDot").classList.toggle("ok", S.connected);
   $("#connText").textContent = S.connected ? "Tutors online" : "Preview mode · Claude not connected";
   if (!P) P = await (await fetch("/project.json")).json();
@@ -801,6 +850,34 @@ async function load() {
 
 /* ---------- home ---------- */
 function renderHome() {}  // the home page is just the welcome card
+
+/* ---------- teacher sign-in (checked by the server) ---------- */
+let gateOpen = false;
+function teacherGate(view) {
+  if (gateOpen) return; gateOpen = true;
+  const ask = () => {
+    modal(`<div class="eyebrow">Teacher view</div><h2>Enter the teacher password.</h2>
+      <p class="sub">Course setup, activities and student results are for instructors only.</p>
+      <input class="in" id="pwIn" type="password" autocomplete="current-password" placeholder="Password">
+      <div class="acts" style="justify-content:flex-end"><button class="btn ghost" id="pwHome">Back to home</button><button class="btn primary" id="pwOk">Enter</button></div>`);
+    const submit = async () => {
+      const b = $("#pwOk"); b.disabled = true; b.textContent = "Checking…";
+      const r = await api("/api/teacher/login", {method: "POST", body: JSON.stringify({password: $("#pwIn").value})});
+      if (r.ok) { gateOpen = false; closeModal(); await load(); toast("Signed in to the teacher view"); return go(view); }
+      const j = await r.json().catch(() => ({}));
+      modal(`<div class="eyebrow">Teacher view</div><h2>Not signed in.</h2>
+        <div class="gate-err">${esc(r.status === 429 ? j.error : "Sorry, you are not authorized to access the teacher view.")}</div>
+        <div class="acts" style="justify-content:flex-end"><button class="btn ghost" id="pwHome">Return to home</button><button class="btn primary" id="pwAgain">Try again</button></div>`);
+      $("#pwAgain").onclick = ask; $("#pwHome").onclick = home;
+    };
+    $("#pwOk").onclick = submit; $("#pwHome").onclick = home;
+    $("#pwIn").onkeydown = e => { if (e.key === "Enter") submit(); };
+    setTimeout(() => $("#pwIn")?.focus(), 50);
+  };
+  const home = () => { gateOpen = false; closeModal(); go("home"); };
+  ask();
+}
+$("#signOut").onclick = async () => { await api("/api/teacher/logout", {method: "POST"}); await load(); go("home"); toast("Signed out"); };
 
 /* ---------- student: class list ---------- */
 const lastStudied = id => { const t = localStorage.getItem("th-last-" + id); return t ? ago(t) : null; };
@@ -818,6 +895,7 @@ function renderLearn() {
       <div class="code">${esc(c.code)}</div>
       <div class="ttl">${esc(c.title)}</div>
       <div class="sub">${esc(c.professor || "")}</div>
+      ${c.activities ? `<span class="mini acts-n">${c.activities} class activit${c.activities === 1 ? "y" : "ies"}</span>` : ""}
       <div class="meta">
         <div class="who"><div class="avatar">${esc((c.tutorName || "T")[0])}</div><div>${esc(c.tutorName || "Tutor")}<small>${last ? "Studied " + last : "Not started yet"}</small></div></div>
         <div class="arrow">→</div>
@@ -841,7 +919,7 @@ function askName() {
 }
 function modal(html) { $("#modal").classList.remove("wide"); $("#modal").innerHTML = html; $("#modalBg").classList.add("on"); }
 function closeModal() { $("#modalBg").classList.remove("on"); }
-$("#modalBg").addEventListener("click", e => { if (e.target.closest("#nameOk")) return; if (e.target.id === "modalBg" && $("#nameIn")) return; if (e.target.id === "modalBg" || e.target.closest("[data-close]")) closeModal(); });
+$("#modalBg").addEventListener("click", e => { if (e.target.closest("#nameOk")) return; if (e.target.id === "modalBg" && ($("#nameIn") || gateOpen)) return; if (e.target.id === "modalBg" || e.target.closest("[data-close]")) closeModal(); });
 
 /* ---------- student: progress + Canvas ---------- */
 let prof = null;
@@ -920,22 +998,31 @@ function renderSide() {
   const c = current;
   const modes = ["ask", ...(c.modes || [])].filter(m => MODES[m] && !MODES[m].hidden);
   $("#tutorSide").innerHTML = `
-    <div><div class="eyebrow" style="font-size:12px">${esc(c.code)}</div><div class="ttl">${esc(c.title)}</div><div class="sub" style="margin-top:6px">${esc(c.professor || "")}</div></div>
+    <div><div class="code">${esc(c.code)}</div><div class="ttl">${esc(c.title)}</div><div class="sub" style="margin-top:6px">${esc(c.professor || "")}</div></div>
     <div class="who"><div class="avatar">${esc((c.tutorName || "T")[0])}</div><div>${esc(c.tutorName || "Tutor")}<small>your course tutor</small></div></div>
     <div><div class="eyebrow" style="font-size:12px;margin-bottom:10px">Your progress${me() ? ", " + esc(me().name) : ""}</div><div class="prog" id="progress"></div></div>
     <div><div class="eyebrow" style="font-size:12px;margin-bottom:10px">Study modes</div>
       <div class="modes">${modes.map(m => `<button class="mode ${m === mode ? "on" : ""}" data-mode="${m}"><i>${MODES[m].icon}</i>${MODES[m].label}</button>`).join("")}</div></div>
-    ${(c.modes || []).includes("activity") && c.activity?.title ? `<div><div class="eyebrow" style="font-size:12px;margin-bottom:10px">Course activity</div><div class="actcard"><b>${esc(c.activity.title)}</b><span class="tiny">A guided exercise, one step at a time.</span><button class="btn" id="startAct">Start activity →</button></div></div>` : ""}
-    <div id="stuActs"></div>
-    ${(c.competencies || []).length ? `<div><div class="eyebrow" style="font-size:12px;margin-bottom:10px">Skills you'll build</div><div class="skills">${c.competencies.map(k => `<span class="mini">${esc(compTitle(k))}</span>`).join("")}</div></div>` : ""}
-    <div class="note">${(c.materials || []).length ? `Answers come from ${c.materials.length} course material${c.materials.length > 1 ? "s" : ""}.` : "Course materials haven't been added yet, so answers use general knowledge. Check them against class."}<br><br>Your tutor helps you think; it doesn't grade you or make decisions. Don't share personal or confidential information, and double-check important answers.</div>`;
+    ${skillsOf(c).length ? `<div><div class="eyebrow" style="font-size:12px;margin-bottom:10px">Skills you'll build</div><div class="skills">${skillsOf(c).map(k => `<span class="mini">${esc(k)}</span>`).join("")}</div></div>` : ""}
+    <div class="note">${matCount(c) ? `Musty uses ${matCount(c)} course material${matCount(c) > 1 ? "s" : ""} from your instructor.` : "Course materials haven't been added yet, so answers use general knowledge. Check them against class."}<br><br>Your tutor helps you think; it doesn't grade you or make decisions. Don't share personal or confidential information, and double-check important answers.</div>`;
   renderModeTag(); renderProgress(); loadStuActs(c);
 }
+const skillsOf = c => [...(c.competencies || []).map(compTitle), ...(c.customSkills || [])];
+const matCount = c => c.materialCount ?? (c.materials || []).filter(m => m.readable).length;
 async function loadStuActs(c) {
+  const el = $("#classActs"); el.style.setProperty("--c", c.color || COLORS[0]);
+  if (el.dataset.course !== c.id) el.innerHTML = `<div class="ca-h"><h2>Class activities</h2></div><div class="tiny">Loading…</div>`;
+  el.dataset.course = c.id;
   const d = await (await api("/api/activities?course=" + encodeURIComponent(c.id))).json();
+  if (current !== c) return;
   const pub = d.activities.filter(a => a.status === "published");
-  const el = $("#stuActs"); if (!el || current !== c) return;
-  el.innerHTML = pub.length ? `<div class="eyebrow" style="font-size:12px;margin-bottom:10px">Class activities</div><div class="stu-acts">${pub.map(a => `<a href="/a/${esc(a.id)}" target="_blank" rel="noopener"><span>${esc(a.activity.title)}<small>${a.activity.minutes} min${a.week ? " · " + esc(a.week) : ""}</small></span><span>↗</span></a>`).join("")}</div>` : "";
+  const guided = (c.modes || []).includes("activity") && c.activity?.title;
+  const n = pub.length + (guided ? 1 : 0);
+  el.innerHTML = `<div class="ca-h"><h2>Class activities</h2><span class="tiny">${n ? `${n} from your instructor` : ""}</span></div>
+    ${n ? `<div class="ca-list">
+      ${pub.map(a => `<a class="ca" href="/a/${esc(a.id)}" target="_blank" rel="noopener"><b>${esc(a.activity.title)}</b><small>${a.activity.minutes} min${a.activity.tool === "excel" ? " · Excel" : a.activity.tool === "r" ? " · R" : ""}${a.week ? " · " + esc(a.week) : ""}</small><span class="go">${a.submit === "no" ? "Open activity" : "Open and turn in"} ↗</span></a>`).join("")}
+      ${guided ? `<button class="ca" id="startAct"><b>${esc(c.activity.title)}</b><small>Guided by Musty, one step at a time, right here</small><span class="go">Start in chat →</span></button>` : ""}
+    </div>` : `<p class="sub" style="font-size:13.5px">No activities are available for this course yet.</p>`}`;
 }
 function renderModeTag() {
   $("#modeTag").innerHTML = mode === "ask" ? "" : `Mode: <b>${MODES[mode].label}</b> · ${MODES[mode].hint} <button class="btn ghost" style="padding:2px 8px;font-size:12px" data-mode="ask">✕</button>`;
@@ -965,7 +1052,7 @@ function renderMsgs() {
   box.scrollTop = box.scrollHeight;
 }
 $("#msgs").addEventListener("click", e => { const s = e.target.closest("[data-starter]"); if (s) send(s.dataset.starter); });
-$("#tutorSide").addEventListener("click", e => {
+$("#classActs").addEventListener("click", e => {
   if (e.target.closest("#startAct") && !busy) { mode = "activity"; renderSide(); send(`Let's start the course activity: ${current.activity.title}`); }
 });
 $("#newChat").onclick = () => { setHist(current.id, []); mode = "ask"; renderSide(); renderMsgs(); };
@@ -1029,7 +1116,7 @@ function renderTeach() {
     const s = st[c.id] || {questions: 0, lastAt: null};
     return `<div class="trow">
       <div class="avatar" style="--c:${esc(c.color || COLORS[0])}">${esc((c.tutorName || "T")[0])}</div>
-      <div><div class="tiny" style="font-weight:600">${esc(c.code)} ${c.status ? `<span class="badge ${esc(c.status)}" style="margin-left:6px">${STATUS[c.status] || ""}</span>` : ""}</div><div class="ttl">${esc(c.title)}</div><div class="tiny">${(c.materials || []).length ? c.materials.length + " materials" : "Materials: add later"} · ${HW[c.homework || "guide"][0]}${(c.competencies || []).length ? " · " + c.competencies.length + " skills" : ""}</div></div>
+      <div><div class="code">${esc(c.code)}</div><div class="ttl">${esc(c.title)}</div><div class="tiny">${(c.materials || []).length ? c.materials.length + " material" + (c.materials.length > 1 ? "s" : "") : "No materials yet"} · ${HW[hwKey(c.homework)][0]}${skillsOf(c).length ? " · " + skillsOf(c).length + " skills" : ""} · ${c.activities || 0} live activit${c.activities === 1 ? "y" : "ies"}</div></div>
       <div class="stat"><b>${s.questions}</b>${s.lastAt ? "last " + ago(s.lastAt) : "questions"}</div>
       <div class="acts"><button class="btn" data-acts="${esc(c.id)}">Activities</button><button class="btn" data-ins="${esc(c.id)}">Insights${(c.suggestions || []).length ? ` · ${c.suggestions.length}` : ""}</button><button class="btn ghost" data-edit="${esc(c.id)}">Edit</button><button class="btn ghost" data-try="${esc(c.id)}">Open</button><button class="btn ghost danger" data-del="${esc(c.id)}" aria-label="Delete">✕</button></div>
     </div>`;
@@ -1039,13 +1126,15 @@ function renderTeach() {
   $("#bars").innerHTML = days.map(d => { const v = S.activity[d] || 0; return `<div class="bar" title="${v} questions"><span style="height:${Math.max(2, v / max * 100)}%"></span><small>${new Date(d + "T12:00").toLocaleDateString(undefined, {weekday: "short"})}</small></div>`; }).join("");
   const tot = Object.values(mix).reduce((a, b) => a + b, 0);
   const nT = Math.max(1, S.courses.length);
-  $("#compMix").innerHTML = P.competencies.map(k => { const n = S.courses.filter(c => (c.competencies || []).includes(k.id)).length; return `<div class="mrow"><span style="width:150px">${esc(k.title)}</span><div class="track"><span style="width:${n / nT * 100}%;background:${n ? "var(--green)" : "transparent"}"></span></div><em>${n}</em></div>`; }).join("");
+  const custom = S.courses.flatMap(c => (c.customSkills || []).map(k => `${esc(k)} <span class="tiny">(${esc(c.code)})</span>`));
+  $("#compMix").innerHTML = P.competencies.map(k => { const n = S.courses.filter(c => (c.competencies || []).includes(k.id)).length; return `<div class="mrow"><span style="width:150px">${esc(k.title)}</span><div class="track"><span style="width:${n / nT * 100}%;background:${n ? "var(--green)" : "transparent"}"></span></div><em>${n}</em></div>`; }).join("")
+    + (custom.length ? `<div class="tiny" style="margin-top:12px;line-height:1.6"><b style="color:var(--ink)">Custom skills:</b> ${custom.join(", ")}</div>` : "");
   $("#modeMix").innerHTML = tot ? Object.entries(mix).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="mrow"><span style="width:130px">${esc(MODES[k]?.label || k)}</span><div class="track"><span style="width:${v / tot * 100}%"></span></div><em>${v}</em></div>`).join("") : `<p class="sub">Once students start asking, you'll see which study modes they use most.</p>`;
 }
 $("#teachList").addEventListener("click", async e => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.ins) { insCourse = b.dataset.ins; go("insights"); }
-  if (b.dataset.acts) newActivity(b.dataset.acts);
+  if (b.dataset.acts) { actFilter = b.dataset.acts; go("activities"); }
   if (b.dataset.edit) openEditor(S.courses.find(c => c.id === b.dataset.edit));
   if (b.dataset.try) openTutor(b.dataset.try);
   if (b.dataset.del) {
@@ -1056,16 +1145,19 @@ $("#teachList").addEventListener("click", async e => {
   }
 });
 $("#newTutor").onclick = () => openEditor(null);
+$("#allActs").onclick = () => { actFilter = "all"; go("activities"); };
 
 /* ---------- editor ---------- */
-const STEPS = ["Class basics", "How it teaches", "Sources & rules"];
+const STEPS = ["Class basics", "How it teaches", "Materials & rules"];
 let draft = null, step = 0, pvHist = [];
 const form = $("#edForm");
 
 function openEditor(c) {
-  draft = c ? structuredClone(c) : {code: "", title: "", professor: "", school: "Cal Poly", tutorName: TUTOR, color: COLORS[S.courses.length % COLORS.length], description: "", objectives: "", sources: "", frameworks: "", rules: "", tone: 3, homework: "guide", status: "possible", competencies: ["evaluation", "privacy"], activity: {title: "", steps: ""}, modes: ["explain", "quiz", "flashcards", "check", "case", "summary", "evaluate"], materials: [], starters: []};
+  const unused = COLORS.find(k => !S.courses.some(x => x.color === k)) || COLORS[S.courses.length % COLORS.length];
+  draft = c ? structuredClone(c) : {code: "", title: "", professor: "", tutorName: TUTOR, color: unused, description: "", objectives: "", sources: "", frameworks: "", rules: "", tone: 3, homework: "guide", competencies: ["evaluation", "privacy"], customSkills: [], activity: {title: "", steps: ""}, modes: ["explain", "quiz", "flashcards", "check", "case", "summary", "evaluate"], materials: [], starters: []};
   if (c === null && openEditor.prefill) { Object.assign(draft, openEditor.prefill); openEditor.prefill = null; }
-  draft.status = draft.status || "possible"; draft.activity = draft.activity || {title: "", steps: ""}; draft.competencies = draft.competencies || [];
+  draft.homework = hwKey(draft.homework); draft.activity = draft.activity || {title: "", steps: ""}; draft.competencies = draft.competencies || []; draft.customSkills = draft.customSkills || []; draft.materials = draft.materials || [];
+  $("#skIn").value = "";
   form.elements.activityTitle.value = draft.activity.title || ""; form.elements.activitySteps.value = draft.activity.steps || "";
   $("#edEyebrow").textContent = c ? `Editing ${c.code}` : "New tutor";
   $("#edTitle").textContent = c ? `Tune ${TUTOR} for ${c.code}.` : "Set up a class tutor.";
@@ -1081,9 +1173,12 @@ function collect() {
   return draft;
 }
 function renderEditorBits() {
-  $("#swatches").innerHTML = COLORS.map(c => `<button type="button" class="sw ${draft.color === c ? "on" : ""}" style="background:${c};color:${c}" data-color="${c}" aria-label="Color"></button>`).join("");
-  $("#hwOpts").innerHTML = Object.entries(HW).map(([k, [t, d]]) => `<label class="opt ${draft.homework === k ? "on" : ""}"><input type="radio" name="hw" value="${k}" ${draft.homework === k ? "checked" : ""}><div><b>${t}</b><span>${d}</span></div></label>`).join("");
+  const palette = COLORS.includes(draft.color) || !draft.color ? COLORS : [...COLORS, draft.color];  // keep a course's own color
+  $("#swatches").innerHTML = palette.map(c => `<button type="button" class="sw ${draft.color === c ? "on" : ""}" style="background:${esc(c)};color:${esc(c)}" data-color="${esc(c)}" aria-label="${esc(COLOR_NAMES[c] || "Current color")}" title="${esc(COLOR_NAMES[c] || "Current color")}"></button>`).join("");
+  $("#hwOpts").innerHTML = Object.entries(HW).map(([k, [t, d, badge]]) => `<label class="opt ${draft.homework === k ? "on" : ""}"><input type="radio" name="hw" value="${k}" ${draft.homework === k ? "checked" : ""}><div><b>${t}</b>${badge ? `<span class="hwbadge">${badge}</span>` : ""}<span>${d}</span></div></label>`).join("");
   $("#compToggles").innerHTML = P.competencies.map(k => `<button type="button" class="tg ${draft.competencies.includes(k.id) ? "on" : ""}" data-comp="${k.id}" title="${esc(k.text)}">${esc(k.title)}</button>`).join("");
+  $("#customSk").innerHTML = draft.customSkills.map((k, i) => `<span class="tg on">${esc(k)}<i data-rmsk="${i}" role="button" aria-label="Remove ${esc(k)}" title="Remove">✕</i></span>`).join("");
+  renderMats();
   $("#edRules").innerHTML = P.assistantRules.map(t => `<div class="check" style="font-size:13.5px;padding:5px 0">${esc(t)}</div>`).join("");
   $("#modeToggles").innerHTML = Object.entries(MODES).filter(([k, m]) => k !== "ask" && !m.hidden).map(([k, m]) => `<button type="button" class="tg ${draft.modes.includes(k) ? "on" : ""}" data-tg="${k}">${m.icon} ${m.label}</button>`).join("");
 }
@@ -1092,7 +1187,57 @@ form.addEventListener("click", e => {
   const tg = e.target.closest("[data-tg]"); if (tg) { const k = tg.dataset.tg; draft.modes = draft.modes.includes(k) ? draft.modes.filter(x => x !== k) : [...draft.modes, k]; renderEditorBits(); refreshPrompt(); }
   const cp = e.target.closest("[data-comp]"); if (cp) { const k = cp.dataset.comp; draft.competencies = draft.competencies.includes(k) ? draft.competencies.filter(x => x !== k) : [...draft.competencies, k]; renderEditorBits(); refreshPrompt(); }
   const st = e.target.closest("[data-step]"); if (st) { step = +st.dataset.step; showStep(); }
+  const rm = e.target.closest("[data-rmsk]"); if (rm) { draft.customSkills.splice(+rm.dataset.rmsk, 1); renderEditorBits(); refreshPrompt(); }
+  if (e.target.id === "skAdd") addSkill();
+  const rmm = e.target.closest("[data-rmmat]"); if (rmm) { draft.materials.splice(+rmm.dataset.rmmat, 1); renderMats(); refreshPrompt(); }
+  if (e.target.id === "matLink") { draft.materials.push({kind: "link", title: "", use: "", url: ""}); renderMats(); setTimeout(() => $(`[data-mat="${draft.materials.length - 1}"][data-f="url"]`)?.focus(), 30); }
 });
+function addSkill() {
+  const v = $("#skIn").value.trim(); if (!v) return $("#skIn").focus();
+  if (!draft.customSkills.some(k => k.toLowerCase() === v.toLowerCase())) draft.customSkills.push(v);
+  $("#skIn").value = ""; renderEditorBits(); refreshPrompt(); $("#skIn").focus();
+}
+$("#skIn").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); addSkill(); } });
+
+/* course materials */
+function matStatus(m) {
+  if (m.kind === "link") return `<span>🔗 Link</span><span class="no">Musty can point students to this link but can't open it or read the page.</span>`;
+  if (m.uploading) return `<span>Uploading ${esc(m.file?.name || "")}…</span>`;
+  const f = m.file ? `<a href="/api/materials/${esc(m.id)}/${encodeURIComponent(m.file.name)}">${esc(m.file.name)}</a> · ${Math.max(1, Math.round(m.file.size / 1024)).toLocaleString()} KB` : "Pasted text";
+  return `<span>${f}</span>` + (m.readable ? `<span class="ok">✓ Musty can read this (${(m.words || 0).toLocaleString()} words${m.words > 9000 ? "; it uses about the first 9,000" : ""})</span>` : `<span class="no">${esc(m.note || "Saved, but Musty can't read this file.")}</span>`);
+}
+function renderMats() {
+  const n = draft.materials.filter(m => m.readable).length;
+  $("#matNotice").innerHTML = `Musty uses a material only if it says <b>Musty can read this</b>. Files are saved on this computer and only signed-in teachers can open them; students never get the files. ${n ? `${n} readable material${n > 1 ? "s" : ""} so far.` : ""}`;
+  $("#mats").innerHTML = draft.materials.map((m, i) => `<div class="mat">
+    <div class="mat-h"><input class="in" data-mat="${i}" data-f="title" placeholder="Title, e.g. Week 3 reading: ADDIE" value="${esc(m.title || "")}"><button type="button" class="btn ghost danger" data-rmmat="${i}" aria-label="Remove material">✕</button></div>
+    ${m.kind === "link" ? `<input class="in" data-mat="${i}" data-f="url" type="url" placeholder="Paste a link, https://…" value="${esc(m.url || "")}">` : ""}
+    <textarea class="in" rows="2" data-mat="${i}" data-f="use" placeholder="What should Musty use this for? e.g. Use this reading to explain the ADDIE model">${esc(m.use || "")}</textarea>
+    <div class="src">${matStatus(m)}</div></div>`).join("");
+}
+$("#mats").addEventListener("input", e => {
+  const i = e.target.dataset.mat; if (i == null) return;
+  draft.materials[+i][e.target.dataset.f] = e.target.value;
+  clearTimeout(pt); pt = setTimeout(refreshPrompt, 500);
+});
+async function uploadMats(files) {
+  for (const f of files) {
+    if (f.size > 20 * 1024 * 1024) { toast(`${f.name} is over 20 MB`); continue; }
+    const m = {kind: "file", title: f.name.replace(/\.[^.]+$/, ""), use: "", uploading: true, file: {name: f.name, size: f.size}};
+    draft.materials.push(m); renderMats();
+    const data = await new Promise(res => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1] || ""); r.readAsDataURL(f); });
+    const r = await api("/api/materials", {method: "POST", body: JSON.stringify({name: f.name, data})});
+    const j = await r.json().catch(() => ({error: "Upload failed"}));
+    if (j.error) { draft.materials.splice(draft.materials.indexOf(m), 1); toast(j.error); }
+    else Object.assign(m, j, {title: m.title, use: m.use, uploading: false});
+    renderMats(); refreshPrompt();
+  }
+}
+$("#matFile").addEventListener("change", e => { uploadMats([...e.target.files]); e.target.value = ""; });
+const drop = $("#drop");
+["dragenter", "dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => uploadMats([...e.dataTransfer.files]));
 form.addEventListener("change", e => { if (e.target.name === "hw") { draft.homework = e.target.value; renderEditorBits(); refreshPrompt(); } });
 let pt; form.addEventListener("input", () => { collect(); clearTimeout(pt); pt = setTimeout(() => { refreshPrompt(); if (!pvHist.length) renderPv(); }, 350); });
 
@@ -1113,6 +1258,9 @@ function validBasics() {
 form.addEventListener("submit", async e => {
   e.preventDefault();
   if (!validBasics()) return;
+  if (draft.materials.some(m => m.uploading)) return toast("Wait for the uploads to finish");
+  const badLink = draft.materials.find(m => m.kind === "link" && !/^https?:\/\/\S+$/.test((m.url || "").trim()));
+  if (badLink) { step = 2; showStep(); return toast("Add a full link starting with https:// or remove the empty link"); }
   draft.tutorName = TUTOR;
   const r = await api("/api/courses", {method: "POST", body: JSON.stringify(draft)});
   const saved = await r.json();
@@ -1160,31 +1308,39 @@ const OPTS = {
   submit: [["yes", "Students turn it in"], ["no", "Practice only"]],
 };
 const BSTEPS = ["Materials", "Objective", "Details", "Questions"];
-let bd = null, bstep = 0, actId = null, ACTS = [];
+let bd = null, bstep = 0, actId = null, ACTS = [], actFilter = "all";
 const optLabel = (k, v) => (OPTS[k].find(o => o[0] == v) || [, v])[1];
 
 async function renderActivities() {
-  const d = await (await api("/api/activities")).json(); ACTS = d.activities;
+  const d = await (await api("/api/activities")).json(); ACTS = d.activities || [];
   $("#actCount").textContent = `${ACTS.length} activit${ACTS.length === 1 ? "y" : "ies"}`;
-  $("#actList").innerHTML = ACTS.length ? ACTS.map(a => {
-    const c = S.courses.find(x => x.id === a.course) || {};
-    return `<div class="arow">
-      <div><div class="tiny" style="font-weight:600">${esc(c.code || "")}${a.week ? " · " + esc(a.week) : ""} <span class="badge ${a.status}" style="margin-left:6px">${a.status === "published" ? "Live for students" : "Draft"}</span></div>
+  if (actFilter !== "all" && !S.courses.some(c => c.id === actFilter)) actFilter = "all";
+  $("#actFilters").innerHTML = [["all", "All classes"], ...S.courses.map(c => [c.id, c.code])].map(([k, l]) => `<button class="tg ${actFilter === k ? "on" : ""}" data-af="${esc(k)}">${esc(l)}</button>`).join("");
+  const row = a => `<div class="arow">
+      <div><div class="tiny" style="font-weight:600">${a.week ? esc(a.week) : "No week set"} <span class="badge ${a.status}" style="margin-left:6px">${a.status === "published" ? "Live for students" : "Draft"}</span></div>
         <div class="ttl">${esc(a.activity.title)}</div><div class="tiny">${a.activity.tool === "excel" ? "Excel · " : a.activity.tool === "r" ? "R · " : ""}${a.activity.minutes} min · ${a.activity.steps.length} steps · ${esc(a.objective)}</div></div>
       <div class="stat">${a.submit === "no" ? `<b>${a.completions || 0}</b>finished${a.starts ? ` of ${a.starts}` : ""}` : `<b>${a.turnedIn || 0}</b>turned in`}</div>
-      <div class="acts"><button class="btn" data-av="${esc(a.id)}">Review</button><button class="btn ghost" data-aopen="${esc(a.id)}">Student view ↗</button><button class="btn ghost danger" data-adel="${esc(a.id)}" aria-label="Delete">✕</button></div>
+      <div class="acts"><button class="btn" data-av="${esc(a.id)}">Review & results</button><button class="btn ghost" data-aopen="${esc(a.id)}">Student view ↗</button><button class="btn ghost danger" data-adel="${esc(a.id)}" aria-label="Delete">✕</button></div>
     </div>`;
-  }).join("") : `<div class="empty"><h2>No activities yet</h2><p class="sub">Build your first one in about two minutes.</p><button class="pill solid" style="margin-top:14px" onclick="newActivity()">+ New activity</button></div>`;
+  const groups = S.courses.map(c => ({c, items: ACTS.filter(a => a.course === c.id)}));
+  const orphans = ACTS.filter(a => !S.courses.some(c => c.id === a.course));
+  if (orphans.length) groups.push({c: {id: "none", code: "No class", title: "its class was deleted"}, items: orphans});
+  $("#actList").innerHTML = groups.filter(g => actFilter === "all" || g.c.id === actFilter).map(({c, items}) => `<div class="agroup">
+    <div class="agroup-h"><h3>${esc(c.code)} <span>— ${esc(c.title)}</span></h3><div class="acts" style="align-items:center"><span class="tiny">${items.length} activit${items.length === 1 ? "y" : "ies"}</span>${c.id !== "none" ? `<button class="btn" data-anew="${esc(c.id)}">+ New for ${esc(c.code)}</button>` : ""}</div></div>
+    <div class="alist">${items.length ? items.map(row).join("") : `<p class="sub" style="padding:16px 0">No activities for ${esc(c.code)} yet.</p>`}</div></div>`).join("")
+    || `<div class="empty"><h2>No classes yet</h2><p class="sub">Set up a class tutor first, then build activities for it.</p></div>`;
 }
+$("#actFilters").addEventListener("click", e => { const f = e.target.closest("[data-af]"); if (f) { actFilter = f.dataset.af; renderActivities(); } });
 $("#actList").addEventListener("click", async e => {
   const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.anew) newActivity(b.dataset.anew);
   if (b.dataset.av) openAct(b.dataset.av);
   if (b.dataset.aopen) openStudent(ACTS.find(a => a.id === b.dataset.aopen));
   if (b.dataset.adel && confirm("Delete this activity? Students with the link will lose access.")) {
     await api("/api/activities/" + b.dataset.adel, {method: "DELETE"}); toast("Activity deleted"); renderActivities();
   }
 });
-$("#newAct").onclick = () => newActivity();
+$("#newAct").onclick = () => newActivity(actFilter !== "all" ? actFilter : undefined);
 const studentUrl = a => `${location.origin}/a/${a.id}${a.status === "published" ? "" : "?preview=1"}`;
 const openStudent = a => window.open(studentUrl(a), "_blank", "noopener");
 
@@ -1315,7 +1471,7 @@ function renderAct(a) {
   $("#avRevise").innerHTML = `<div class="card-h"><h2>Ask for changes</h2></div>
     <textarea class="in" id="avFb" placeholder="e.g. Make the scenario a hospital, add a step on bias, cut it to 15 minutes"></textarea>
     <div class="acts" style="margin-top:12px;align-items:center"><button class="btn primary" id="avRev" ${S.connected ? "" : "disabled"}>✦ Revise</button>${S.connected ? "" : `<span class="tiny">Revising needs Claude connected.</span>`}</div>`;
-  renderSubs(a);
+  renderSubs(a); renderActInsights(a);
   const t = x.teacher;
   $("#avGuide").innerHTML = `<div class="card-h"><h2>Teacher guide</h2></div>
     <p>${esc(t.prep)}</p>
@@ -1323,6 +1479,23 @@ function renderAct(a) {
     <h3>Debrief questions</h3><ul>${t.debrief.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
     <h3>Watch for</h3><p>${esc(t.watchFor)}</p>
     <h3>Rubric</h3><table class="rub"><tr><th>Criterion</th><th>Strong</th><th>Developing</th></tr>${t.rubric.map(r => `<tr><td><b>${esc(r.criterion)}</b></td><td>${esc(r.strong)}</td><td>${esc(r.developing)}</td></tr>`).join("")}</table>`;
+}
+async function renderActInsights(a) {
+  const el = $("#avIns");
+  el.innerHTML = `<div class="card-h"><h2>How students are doing</h2></div><p class="tiny">Loading…</p>`;
+  const d = await (await api(`/api/activities/${encodeURIComponent(a.id)}/insights`)).json();
+  if (d.error || actId !== a.id) return;
+  const choice = d.questions.filter(q => q.type === "choice" && q.answered), written = d.questions.filter(q => q.type !== "choice" && q.answered);
+  const any = d.starts || d.completions || d.turnedIn || choice.length || written.length;
+  const head = `<div class="card-h"><h2>How students are doing</h2></div>`;
+  if (!any) { el.innerHTML = head + `<p class="sub">Insights will appear here once students complete this activity.</p><p class="tiny" style="margin-top:10px;line-height:1.5">${a.status === "published" ? "" : "Publish it first so students can open it. "}You'll see how many students started and finished, which multiple-choice questions they missed on the first try, and the wrong answers they picked most.</p>`; return; }
+  el.innerHTML = head + `<div class="ins-stats"><div><b>${d.starts}</b><span class="tiny">started</span></div><div><b>${d.completions}</b><span class="tiny">finished</span></div><div><b>${d.turnedIn}</b><span class="tiny">turned in</span></div></div>
+    ${d.review.length ? `<div class="notice" style="margin-bottom:10px"><b style="color:var(--ink)">May need more review:</b> ${d.review.map(r => `step ${r.step} (${esc(r.stepTitle)}): only ${r.pct}% answered “${esc(r.prompt)}” right on the first try`).join("; ")}.</div>` : ""}
+    ${choice.map(q => { const pct = Math.round(100 * q.firstTry / q.answered); return `<div class="iq ${pct < 60 ? "low" : ""}"><b>Step ${q.step}: ${esc(q.prompt)}</b><div class="track"><span style="width:${pct}%"></span></div>
+      <div class="tiny">${pct}% right on the first try · ${q.answered} student${q.answered === 1 ? "" : "s"}${q.commonWrong ? ` · most common wrong answer: “${esc(q.commonWrong.option)}” (${q.commonWrong.count})` : ""}</div></div>`; }).join("")}
+    ${written.length ? `<p class="tiny" style="margin-top:10px">${written.reduce((n, q) => n + q.answered, 0)} written answers turned in across ${written.length} question${written.length === 1 ? "" : "s"}. Read them under Turned in.</p>` : ""}
+    ${!choice.length && !written.length ? `<p class="sub" style="font-size:13.5px">No answers recorded yet. Question results show up as students answer.</p>` : ""}
+    <p class="tiny" style="margin-top:12px;line-height:1.5">Based only on what students actually did. Multiple-choice picks are recorded as students answer (no names). Written answers are seen only when students turn work in.</p>`;
 }
 function dataTable(csv, max = 1e9) {
   const rows = csv.trim().split("\n").map(l => l.split(","));
@@ -1412,11 +1585,10 @@ $("#v-insights").addEventListener("click", async e => {
 });
 
 /* ---------- project ---------- */
-let pjFilter = "all";
 function renderProject() {
   $("#pjProgram").textContent = P.program; $("#pjTitle").textContent = P.title; $("#pjSub").textContent = P.subtitle;
   const tutorFor = code => S.courses.find(c => c.code.replace(/\s/g, "").toUpperCase() === code.replace(/\s/g, "").toUpperCase());
-  const paths = P.pathways.filter(x => pjFilter === "all" || (pjFilter === "live" ? x.kind === "live" : x.kind !== "live"));
+  const paths = P.pathways;
   $("#pjBody").innerHTML = `
   <section class="psec" id="sec-overview">
     <div class="glance">
@@ -1434,8 +1606,7 @@ function renderProject() {
   </section>
   <section class="psec" id="sec-pathways">
     <div class="eyebrow">Course pathways</div><h2>Where AI skills fit</h2><p class="sub">How each course in the concentration builds AI skills.</p>
-    <div class="filters">${[["all", "All courses"], ["live", "Live now"], ["selective", "Coming next"]].map(([k, l]) => `<button class="tg ${pjFilter === k ? "on" : ""}" data-pf="${k}">${l}</button>`).join("")}</div>
-    ${paths.map(x => { const t = tutorFor(x.code); return `<div class="path glass"><div class="code">${esc(x.code)}</div><div><h3>${esc(x.title)}</h3><div class="sub">${esc(x.fit)}</div><div class="idea"><b>Activity idea</b>${esc(x.activity)}</div></div><div class="path-side"><span class="badge ${esc(x.kind)}">${esc(x.label)}</span>${t ? `<button class="btn" data-open-tutor="${esc(t.id)}">Open tutor →</button>` : `<button class="btn" data-setup="${esc(x.code)}">Set up tutor</button>`}</div></div>`; }).join("")}
+    ${paths.map(x => { const t = tutorFor(x.code); return `<div class="path glass"><div class="code">${esc(x.code)}</div><div><h3>${esc(x.title)}</h3><div class="sub">${esc(x.fit)}</div><div class="idea"><b>Activity idea</b>${esc(x.activity)}</div></div><div class="path-side">${t ? `<button class="btn" data-open-tutor="${esc(t.id)}">Open tutor →</button>` : `<button class="btn" data-setup="${esc(x.code)}">Set up tutor</button>`}</div></div>`; }).join("")}
   </section>
   <section class="psec" id="sec-timeline">
     <div class="eyebrow">Going live</div><h2>How a course goes live</h2><p class="sub">From first conversation to students using it, in about two weeks.</p>
@@ -1460,11 +1631,10 @@ window.addEventListener("scroll", () => {
   $$("#pjNav a").forEach(a => a.classList.toggle("on", a.dataset.sec === cur));
 }, {passive: true});
 $("#pjBody").addEventListener("click", e => {
-  const f = e.target.closest("[data-pf]"); if (f) { pjFilter = f.dataset.pf; renderProject(); $("#sec-pathways").scrollIntoView(); }
   const o = e.target.closest("[data-open-tutor]"); if (o) openTutor(o.dataset.openTutor);
   const su = e.target.closest("[data-setup]"); if (su) {
     const x = P.pathways.find(p => p.code === su.dataset.setup);
-    openEditor.prefill = {code: x.code, title: x.title, status: x.kind, description: x.fit, activity: {title: x.activity.split(".")[0], steps: x.activity}};
+    openEditor.prefill = {code: x.code, title: x.title, description: x.fit, activity: {title: x.activity.split(".")[0], steps: x.activity}};
     openEditor(null);
   }
   if (e.target.closest("#copyQs")) navigator.clipboard.writeText(P.interview.questions.map((q, i) => `${i + 1}. ${q}`).join("\n")).then(() => toast("Interview questions copied"));
@@ -1477,6 +1647,7 @@ let tt; function toast(t) { const el = $("#toast"); el.textContent = t; el.class
 (async () => {
   await load();
   const [view, id] = location.hash.slice(1).split("/");
+  if (TEACHER_VIEWS.includes(view) && !S.teacher) { go("home", false); return go("teach"); }  // asks for the password
   if (view === "tutor" && id) openTutor(id);
   else if (view === "insights" && id) { insCourse = id; go("insights", false); }
   else if (view === "actview" && id) openAct(id);

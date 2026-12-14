@@ -122,7 +122,7 @@ ACTIVITY_SCHEMA = {
 
 def _course_block(course: dict) -> str:
     comps = [f"{COMPETENCIES[k][0]} ({COMPETENCIES[k][1]})" for k in course.get("competencies", []) if k in COMPETENCIES]
-    lines = [f"Course: {course.get('code', '')} {course.get('title', '')}, taught by {course.get('professor', '')} at {course.get('school', 'Cal Poly')}."]
+    lines = [f"Course: {course.get('code', '')} {course.get('title', '')}, taught by {course.get('professor', '')} at Cal Poly San Luis Obispo."]
     if course.get("description"):
         lines.append(f"About the course: {course['description']}")
     if course.get("objectives"):

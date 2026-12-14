@@ -23,8 +23,8 @@ from datetime import date, datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import activities, canvas, learning
-from .prompts import TUTOR_NAME, build_system_prompt
+from . import activities, auth, canvas, learning, materials
+from .prompts import SCHOOL, TUTOR_NAME, build_system_prompt, homework_key
 from .seed import SAMPLE_ACTIVITY, SEED_COURSES, TECH_SAMPLES
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,6 +32,7 @@ WEB_DIR = Path(__file__).resolve().parent / "web"
 DATA_FILE = ROOT / "data" / "hub.json"
 UPLOAD_DIR = ROOT / "data" / "uploads"  # files students turn in: uploads/<activity>/<student>/<file>
 MAX_UPLOAD = 25 * 1024 * 1024  # bytes per turn-in request
+MATERIALS_DIR = ROOT / "data" / "materials"  # course materials teachers upload; teachers only
 CANVAS_FILE = ROOT / "data" / "canvas.json"  # students' Canvas tokens; stays on this computer
 MODEL = "claude-opus-5-5"
 HEADER = "X-Tutor-Hub"  # browsers can't send this cross-site without permission
@@ -53,8 +54,9 @@ STUDENT_ID = re.compile(r"^[a-z0-9-]{8,40}$")
 # ---- storage -----------------------------------------------------------------
 
 class Store:
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, files: materials.MaterialFiles | None = None):
         self.path = path
+        self.files = files or materials.MaterialFiles(MATERIALS_DIR)
         self.lock = threading.Lock()
         if path.exists():
             self.data = json.loads(path.read_text())
@@ -75,6 +77,9 @@ class Store:
         self.data.setdefault("reflect", {})   # course id -> observations since the tutor last reviewed itself
         self.data.setdefault("activities", [])  # activities built with the activity builder
         self.data.setdefault("submissions", {})  # activity id -> student id -> latest turn-in
+        self.data.setdefault("answerLog", {})  # activity id -> student id -> question -> first pick and wrong picks
+        if self.migrate():
+            self.save()
         if not self.data.get("sampleActivity"):  # add the example once; if a teacher deletes it, it stays gone
             self.data["activities"].append({**json.loads(json.dumps(SAMPLE_ACTIVITY)), "createdAt": learning.now(), "updatedAt": learning.now()})
             self.data["sampleActivity"] = True
@@ -84,6 +89,32 @@ class Store:
                 self.data["activities"].insert(0, {**make(), "createdAt": learning.now(), "updatedAt": learning.now()})
             self.data["techSamples"] = True
             self.save()
+
+    def migrate(self) -> bool:
+        """Brings courses saved by earlier versions up to date without losing anything."""
+        changed = False
+        for c in self.data["courses"]:
+            hw = homework_key(c.get("homework"))
+            if c.get("homework") != hw:  # old options: strict -> concepts, explain -> example
+                c["homework"] = hw
+                changed = True
+            if "customSkills" not in c:
+                c["customSkills"] = []
+                changed = True
+            if c.get("school") != SCHOOL:  # every course is Cal Poly San Luis Obispo
+                c["school"] = SCHOOL
+                changed = True
+            mats = []
+            for m in c.get("materials", []) or []:
+                if isinstance(m, dict) and "id" not in m and (m.get("text") or "").strip():
+                    m = {**self.files.save_text(m["text"]), "title": m.get("title") or "Course material", "use": ""}
+                    changed = True
+                if isinstance(m, dict) and "id" in m:
+                    mats.append(m)
+            if mats != c.get("materials"):
+                c["materials"] = mats
+                changed = True
+        return changed
 
     def save(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -96,8 +127,17 @@ class Store:
 
     def upsert(self, course: dict) -> dict:
         with self.lock:
-            course = {k: v for k, v in course.items() if k != "systemPrompt"}
-            course["tutorName"] = TUTOR_NAME
+            keep = ("id", "code", "title", "professor", "color", "description", "objectives", "sources", "frameworks",
+                    "tone", "homework", "competencies", "customSkills", "activity", "modes", "rules", "materials", "starters")
+            course = {k: v for k, v in course.items() if k in keep}
+            course["tutorName"], course["school"] = TUTOR_NAME, SCHOOL
+            course["homework"] = homework_key(course.get("homework"))
+            course["customSkills"] = list(dict.fromkeys(str(x).strip()[:80] for x in course.get("customSkills") or [] if str(x).strip()))[:12]
+            course["materials"] = materials.clean(course.get("materials"), self.files)
+            old = self.course(course.get("id") or "") or {}
+            for m in old.get("materials", []):  # files the teacher removed
+                if m.get("id") not in {x["id"] for x in course["materials"]}:
+                    self.files.delete(m.get("id", ""))
             if not course.get("id"):
                 course["id"] = slug(course.get("code") or course.get("title") or "class") + "-" + uuid.uuid4().hex[:4]
                 course["createdAt"] = datetime.now().isoformat(timespec="seconds")
@@ -113,6 +153,8 @@ class Store:
 
     def delete(self, cid: str) -> None:
         with self.lock:
+            for m in (self.course(cid) or {}).get("materials", []):
+                self.files.delete(m.get("id", ""))
             self.data["courses"] = [c for c in self.data["courses"] if c["id"] != cid]
             self.data["stats"].pop(cid, None)
             self.save()
@@ -162,7 +204,28 @@ class Store:
         with self.lock:
             self.data["activities"] = [a for a in self.data["activities"] if a["id"] != aid]
             self.data["submissions"].pop(aid, None)
+            self.data["answerLog"].pop(aid, None)
             self.save()
+
+    def log_answer(self, aid: str, sid: str, key: str, choice: int) -> None:
+        """Records a student's multiple-choice pick: the first one counts toward 'right on first try'."""
+        with self.lock:
+            a = self.activity(aid)
+            if not a or a["status"] != "published":
+                return
+            q = self.data["answerLog"].setdefault(aid, {}).setdefault(sid, {}).setdefault(key, {"first": choice, "wrong": []})
+            step, _, k = key.partition("-")
+            try:
+                right = a["activity"]["steps"][int(step)]["questions"][int(k)].get("answer")
+            except (ValueError, IndexError, KeyError):
+                return
+            if choice != right and choice not in q["wrong"]:
+                q["wrong"].append(choice)
+            self.save()
+
+    def unused_material_files(self) -> list[str]:
+        used = {m.get("id") for c in self.data["courses"] for m in c.get("materials", [])}
+        return [mid for mid in self.files.ids() if mid not in used]
 
     def submit(self, aid: str, sid: str, rec: dict) -> dict:
         with self.lock:
@@ -352,9 +415,21 @@ def query(path: str) -> dict:
     return {k: v[0] for k, v in parse_qs(urlparse(path).query).items()}
 
 
+# What students can see of a course. Teachers get everything.
+PUBLIC_COURSE = ("id", "code", "title", "professor", "color", "tutorName", "description", "competencies",
+                 "customSkills", "activity", "modes", "starters")
+
+
+def public_course(c: dict, published: int) -> dict:
+    mats = c.get("materials", [])
+    return {**{k: c.get(k) for k in PUBLIC_COURSE}, "activities": published,
+            "materialCount": sum(1 for m in mats if m.get("readable")), "linkCount": sum(1 for m in mats if m.get("kind") == "link")}
+
+
 class Handler(BaseHTTPRequestHandler):
     store: Store
     tokens: "CanvasTokens"
+    sessions: auth.Sessions
     protocol_version = "HTTP/1.1"  # needed for the chunked (streamed) tutor replies
 
     def log_message(self, *args):  # quiet
@@ -380,18 +455,64 @@ class Handler(BaseHTTPRequestHandler):
             return False
         return True
 
+    def is_teacher(self) -> bool:
+        return self.sessions.valid(auth.cookie_token(self.headers.get("Cookie")))
+
+    def _teacher(self) -> bool:
+        """For teacher-only requests: answers 401 and returns False when not signed in."""
+        if self.is_teacher():
+            return True
+        self._json({"error": "Sorry, you are not authorized to access the teacher view.", "auth": True}, 401)
+        return False
+
+    def login(self, b: dict):
+        if self.sessions.too_many_failures():
+            return self._json({"error": "Too many tries. Wait a minute and try again."}, 429)
+        if not auth.check_password(str(b.get("password", ""))):
+            self.sessions.failed()
+            time.sleep(0.4)
+            return self._json({"error": "Sorry, you are not authorized to access the teacher view."}, 401)
+        token = self.sessions.create()
+        body = json.dumps({"ok": True}).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Set-Cookie", f"{auth.COOKIE}={token}; HttpOnly; SameSite=Strict; Path=/; Max-Age={auth.SESSION_HOURS * 3600}")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def logout(self):
+        self.sessions.end(auth.cookie_token(self.headers.get("Cookie")))
+        body = b'{"ok": true}'
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Set-Cookie", f"{auth.COOKIE}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_GET(self):
         path = self.path.split("?")[0]
         if path == "/api/state":
-            d = self.store.data
-            return self._json({
-                "courses": d["courses"], "stats": d["stats"], "activity": d["activity"],
-                "connected": has_credentials(), "model": MODEL,
-            })
+            d, teacher = self.store.data, self.is_teacher()
+            pub = {}
+            for a in d["activities"]:
+                if a["status"] == "published":
+                    pub[a["course"]] = pub.get(a["course"], 0) + 1
+            if teacher:
+                courses = [{**c, "activities": pub.get(c["id"], 0)} for c in d["courses"]]
+                return self._json({"courses": courses, "stats": d["stats"], "activity": d["activity"],
+                                   "connected": has_credentials(), "model": MODEL, "teacher": True})
+            return self._json({"courses": [public_course(c, pub.get(c["id"], 0)) for c in d["courses"]],
+                               "stats": {}, "activity": {}, "connected": has_credentials(), "model": MODEL, "teacher": False})
+        if path == "/api/teacher/session":
+            return self._json({"teacher": self.is_teacher()})
         if path == "/api/profile":
             q = query(self.path)
             return self._json(self.profile_view(q.get("course", ""), q.get("student", "")))
         if path.startswith("/api/insights/"):
+            if not self._teacher():
+                return
             cid = path.rsplit("/", 1)[1]
             c = self.store.course(cid)
             if not c:
@@ -400,18 +521,50 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({**ins, "suggestions": c.get("suggestions", []), "teachingNotes": c.get("teachingNotes", []),
                                "lastReflectAt": c.get("lastReflectAt"), "untilReview": max(0, learning.REFLECT_EVERY - self.store.data["reflect"].get(cid, 0))})
         if path == "/api/activities":
-            cid = query(self.path).get("course")
-            items = [{k: v for k, v in a.items() if k != "inputs"} | {"objective": a["inputs"].get("objective", ""), "week": a["inputs"].get("week", ""), "submit": a["inputs"].get("submit", "yes"), "turnedIn": len(self.store.data["submissions"].get(a["id"], {}))}
-                     for a in self.store.data["activities"] if not cid or a["course"] == cid]
+            cid, teacher = query(self.path).get("course"), self.is_teacher()
+            if teacher:
+                items = [{k: v for k, v in a.items() if k != "inputs"} | {"objective": a["inputs"].get("objective", ""), "week": a["inputs"].get("week", ""), "submit": a["inputs"].get("submit", "yes"), "turnedIn": len(self.store.data["submissions"].get(a["id"], {}))}
+                         for a in self.store.data["activities"] if not cid or a["course"] == cid]
+            else:  # students: published activities only, without the teacher guide
+                items = [{"id": a["id"], "course": a["course"], "status": a["status"], "week": a["inputs"].get("week", ""),
+                          "submit": a["inputs"].get("submit", "yes"),
+                          "activity": {k: a["activity"].get(k) for k in ("title", "hook", "minutes", "tool", "objective")}}
+                         for a in self.store.data["activities"] if a["status"] == "published" and (not cid or a["course"] == cid)]
             return self._json({"activities": items})
+        if path.startswith("/api/activities/") and path.endswith("/insights"):
+            if not self._teacher():
+                return
+            a = self.store.activity(path.split("/")[3])
+            return self._json(self.activity_insights(a) if a else {"error": "not found"}, 200 if a else 404)
         if path.startswith("/api/activities/"):
+            if not self._teacher():
+                return
             a = self.store.activity(path.rsplit("/", 1)[1])
             return self._json(a if a else {"error": "not found"}, 200 if a else 404)
+        if path.startswith("/api/materials/"):  # /api/materials/<id>/<file name>
+            if not self._teacher():
+                return
+            parts = path.split("/")
+            from urllib.parse import unquote
+            f = self.store.files.file(parts[3], unquote(parts[4])) if len(parts) == 5 else None
+            if not f:
+                return self._json({"error": "not found"}, 404)
+            body = f.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/octet-stream")
+            self.send_header("Content-Disposition", f'attachment; filename="{f.name}"')
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if path.startswith("/api/activity/") and path.endswith("/submission"):  # a student's own turn-in
             sid = query(self.path).get("student", "")
             rec = self.store.data["submissions"].get(path.split("/")[3], {}).get(sid) if STUDENT_ID.match(sid) else None
             return self._json({"submission": rec})
         if path.startswith("/api/submissions/"):
+            if not self._teacher():
+                return
             parts = path.split("/")  # /api/submissions/<aid>[/<sid>/files/<name>]
             if len(parts) == 4:
                 subs = sorted(self.store.data["submissions"].get(parts[3], {}).values(), key=lambda x: x["submittedAt"], reverse=True)
@@ -421,7 +574,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"error": "not found"}, 404)
         if path.startswith("/api/activity/"):  # what students see
             a = self.store.activity(path.rsplit("/", 1)[1])
-            if not a or (a["status"] != "published" and query(self.path).get("preview") != "1"):
+            if not a or (a["status"] != "published" and not (query(self.path).get("preview") == "1" and self.is_teacher())):
                 return self._json({"error": "This activity isn't available. Ask your instructor for a new link."}, 404)
             c = self.store.course(a["course"]) or {}
             act = {k: v for k, v in a["activity"].items() if k != "teacher"}
@@ -432,8 +585,10 @@ class Handler(BaseHTTPRequestHandler):
         if path.startswith("/a/"):
             path = "/activity.html"
         if path.startswith("/api/prompt/"):
+            if not self._teacher():
+                return
             c = self.store.course(path.rsplit("/", 1)[1])
-            return self._json({"prompt": build_system_prompt(c)} if c else {"error": "not found"}, 200 if c else 404)
+            return self._json({"prompt": build_system_prompt(materials.with_text(c, self.store.files))} if c else {"error": "not found"}, 200 if c else 404)
         name = "index.html" if path in ("/", "") else path.lstrip("/")
         f = (WEB_DIR / name).resolve()
         if WEB_DIR not in f.parents or not f.is_file():
@@ -450,12 +605,23 @@ class Handler(BaseHTTPRequestHandler):
         if not self._allowed():
             return
         path = self.path.split("?")[0]
+        if path == "/api/teacher/login":
+            return self.login(self._body())
+        if path == "/api/teacher/logout":
+            return self.logout()
+        if path == "/api/chat":
+            return self.chat(self._body())
+        teacher_only = (path in ("/api/courses", "/api/preview-prompt", "/api/materials", "/api/suggestions", "/api/notes/remove")
+                        or path.startswith(("/api/activities", "/api/submissions/", "/api/reflect/")))
+        if teacher_only and not self._teacher():
+            self.close_connection = True
+            return
         if path == "/api/courses":
             return self._json(self.store.upsert(self._body()))
         if path == "/api/preview-prompt":
-            return self._json({"prompt": build_system_prompt(self._body())})
-        if path == "/api/chat":
-            return self.chat(self._body())
+            c = self._body()
+            c["materials"] = materials.clean(c.get("materials"), self.store.files)
+            return self._json({"prompt": build_system_prompt(materials.with_text(c, self.store.files))})
         try:
             b = self._body()
         except ValueError:
@@ -490,6 +656,19 @@ class Handler(BaseHTTPRequestHandler):
             parts = path.split("/")
             rec = self.store.give_feedback(parts[3], parts[4], str(b.get("score", "")), str(b.get("comment", "")))
             return self._json(rec if rec else {"error": "not found"}, 200 if rec else 404)
+        if path == "/api/materials":  # a teacher uploads a file; it's linked to a course when the course is saved
+            import base64
+            try:
+                data = base64.b64decode(b.get("data", ""), validate=True)
+            except ValueError:
+                return self._json({"error": "That file couldn't be read. Try again."}, 400)
+            if not data:
+                return self._json({"error": "That file is empty."}, 400)
+            return self._json(self.store.files.save(str(b.get("name", "file")), data))
+        if path.startswith("/api/activity/") and path.endswith("/answer"):
+            if STUDENT_ID.match(sid) and re.fullmatch(r"\d{1,2}-\d{1,2}", str(b.get("key", ""))) and isinstance(b.get("choice"), int):
+                self.store.log_answer(path.split("/")[3], sid, b["key"], b["choice"])
+            return self._json({"ok": True})
         if path.startswith("/api/activity/") and path.endswith("/event"):
             self.store.count_activity(path.split("/")[3], {"start": "starts", "done": "completions"}.get(b.get("kind"), ""))
             return self._json({"ok": True})
@@ -626,8 +805,49 @@ class Handler(BaseHTTPRequestHandler):
         self.store.add_suggestions(cid, items)
         return self._json({"ok": True, "suggestions": len(items)})
 
+    def activity_insights(self, a: dict) -> dict:
+        """How students are doing on one activity, from what the hub actually recorded."""
+        aid, act = a["id"], a["activity"]
+        subs = self.store.data["submissions"].get(aid, {})
+        log = self.store.data["answerLog"].get(aid, {})
+        questions = []
+        for i, step in enumerate(act.get("steps", [])):
+            for k, q in enumerate(step.get("questions", [])):
+                key = f"{i}-{k}"
+                row = {"step": i + 1, "stepTitle": step.get("title", ""), "prompt": q.get("prompt", ""), "type": q.get("type")}
+                if q.get("type") == "choice":
+                    picks = [v for v in (s.get(key) for s in log.values()) if v]
+                    wrong: dict[int, int] = {}
+                    if picks:  # recorded as students answer
+                        first_right = sum(1 for v in picks if v["first"] == q.get("answer"))
+                        for v in picks:
+                            for w in v["wrong"]:
+                                wrong[w] = wrong.get(w, 0) + 1
+                        n = len(picks)
+                    else:  # older turn-ins only have the final answer
+                        answers = [x for s in subs.values() for x in s.get("answers") or []
+                                   if x.get("step") == i + 1 and x.get("prompt") == q.get("prompt") and x.get("correct") is not None]
+                        n, first_right = len(answers), sum(1 for x in answers if x["correct"])
+                        for x in answers:
+                            if not x["correct"] and x.get("answer") in q.get("options", []):
+                                w = q["options"].index(x["answer"])
+                                wrong[w] = wrong.get(w, 0) + 1
+                    top = max(wrong.items(), key=lambda kv: kv[1]) if wrong else None
+                    row.update(answered=n, firstTry=first_right, correctOption=q["options"][q["answer"]] if 0 <= q.get("answer", -1) < len(q.get("options", [])) else "",
+                               commonWrong={"option": q["options"][top[0]], "count": top[1]} if top and top[0] < len(q.get("options", [])) else None)
+                else:
+                    written = [x for s in subs.values() for x in s.get("answers") or []
+                               if x.get("step") == i + 1 and x.get("prompt") == q.get("prompt") and str(x.get("answer") or "").strip()]
+                    row.update(answered=len(written))
+                questions.append(row)
+        review = [q for q in questions if q["type"] == "choice" and q["answered"] >= 3 and q["firstTry"] / q["answered"] < 0.6]
+        return {"starts": a.get("starts", 0), "completions": a.get("completions", 0), "turnedIn": len(subs),
+                "respondents": len(set(log) | set(subs)), "questions": questions,
+                "review": [{"step": q["step"], "stepTitle": q["stepTitle"], "prompt": q["prompt"],
+                            "pct": round(100 * q["firstTry"] / q["answered"])} for q in review]}
+
     def do_DELETE(self):
-        if not self._allowed():
+        if not self._allowed() or not self._teacher():
             return
         if self.path.startswith("/api/courses/"):
             self.store.delete(self.path.rsplit("/", 1)[1])
@@ -638,7 +858,15 @@ class Handler(BaseHTTPRequestHandler):
         self._json({"error": "not found"}, 404)
 
     def chat(self, req: dict):
-        course = req.get("course") if req.get("preview") else self.store.course(req.get("courseId", ""))
+        if req.get("preview"):  # the editor's test chat, with the teacher's unsaved settings
+            if not self._teacher():
+                return
+            course = dict(req.get("course") or {})
+            course["materials"] = materials.clean(course.get("materials"), self.store.files)
+        else:
+            course = self.store.course(req.get("courseId", ""))
+        if course:
+            course = materials.with_text(course, self.store.files)
         if not course:
             return self._json({"error": "class not found"}, 404)
         history = [m for m in req.get("messages", []) if m.get("role") in ("user", "assistant") and m.get("content")]
@@ -706,6 +934,11 @@ def main() -> None:
 
     Handler.store = Store(DATA_FILE)
     Handler.tokens = CanvasTokens(CANVAS_FILE)
+    Handler.sessions = auth.Sessions()
+    for mid in Handler.store.unused_material_files():  # uploads from a course setup that was never saved
+        folder = Handler.store.files.folder(mid)
+        if time.time() - folder.stat().st_mtime > 86400:
+            Handler.store.files.delete(mid)
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
     url = f"http://127.0.0.1:{args.port}/"
     print(f"Tutor Hub running at {url}  (Claude {'connected' if has_credentials() else 'not connected: preview replies'})")

@@ -168,6 +168,7 @@ st.code = st.code || {}; st.out = st.out || {};
 let sheet = null, webR = null, rReady = null, mySub = null, attach = [];
 const student = () => { try { return JSON.parse(localStorage.getItem("th-student")); } catch { return null; } };
 let help = [];
+const anonId = () => student()?.id || localStorage.getItem("th-anon") || (localStorage.setItem("th-anon", crypto.randomUUID()), localStorage.getItem("th-anon"));
 const save = () => localStorage.setItem(KEY, JSON.stringify(st));
 const totalSteps = () => A.steps.length;
 
@@ -260,7 +261,12 @@ document.addEventListener("click", e => {
   const g = e.target.closest("[data-go]");
   if (g) { st.step = Math.max(-1, Math.min(totalSteps(), +g.dataset.go)); save(); render(); window.scrollTo({top: 0, behavior: "smooth"}); return; }
   const p = e.target.closest("[data-pick]");
-  if (p) { st.answers[p.dataset.pick] = +p.dataset.k; st.checked[p.dataset.pick] = true; save(); render(); return; }
+  if (p) {
+    st.answers[p.dataset.pick] = +p.dataset.k; st.checked[p.dataset.pick] = true; save(); render();
+    // Lets the teacher see which questions the class finds hard. Only an anonymous id is sent.
+    if (!preview && D.status === "published") api(`/api/activity/${id}/answer`, {method: "POST", body: JSON.stringify({student: anonId(), key: p.dataset.pick, choice: +p.dataset.k})});
+    return;
+  }
   const r = e.target.closest("[data-reveal]");
   if (r) { st.checked[r.dataset.reveal] = !st.checked[r.dataset.reveal]; save(); render(); return; }
   if (e.target.id === "copy") { navigator.clipboard.writeText(answersText()); e.target.textContent = "Copied ✓"; }

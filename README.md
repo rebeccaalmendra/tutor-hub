@@ -6,11 +6,38 @@ A hub of course tutors. Teachers set up a tutor for their class in three short s
 
 ## What's in it
 
-- **Learn:** students pick a class and study with its tutor: ask, explain, quiz, flashcards, check my work, case study, summarize, **evaluate AI output**, and the instructor's **course activity**, run one step at a time.
-- **Teach:** a dashboard of tutors with pathway status, usage, study-mode mix and **skill coverage** across the five competencies, plus a three-step tutor setup with a live test chat.
+- **Learn:** students pick a class (shown by course code first), see its **Class activities** at the top of the screen, and study with its tutor: ask, explain, quiz, flashcards, check my work, case study, summarize, **evaluate AI output**, and the instructor's **course activity**, run one step at a time.
+- **Teach** (password protected): a dashboard of tutors with usage, study-mode mix and **skill coverage**, a three-step tutor setup with a live test chat, **course materials**, and activities **grouped by course** with **results** for each one.
 - **Project:** the roadmap from the team's curriculum hub: overview and priorities, deliverables, the five AI-readiness competencies, course pathways (with a button to open or set up each tutor), timeline, learning-assistant boundaries and the faculty interview guide.
 
 Every tutor follows the learning-assistant boundaries: it supports student reasoning, isn't a grader or HR decision-maker, names course sources and labels general background, and uses synthetic or public data only.
+
+## Teacher sign-in
+
+The teacher view asks for a password. The server checks it and protects every teacher page and every course-management request, so typing a teacher link or refreshing doesn't get around it. A correct password gives the browser a session cookie for 12 hours; restarting the hub signs everyone out.
+
+Set the password with an environment variable before starting the hub:
+
+```bash
+TUTOR_HUB_TEACHER_PASSWORD='choose-a-password' .venv/bin/python -m tutorhub.app      # Mac
+$env:TUTOR_HUB_TEACHER_PASSWORD='choose-a-password'; .venv\Scripts\python -m tutorhub.app   # Windows
+```
+
+If it isn't set, the hub uses the prototype password the team agreed on. It's stored only as a salted hash in `tutorhub/auth.py`, never in the page or in plain text.
+
+**Before real teachers use it:** this is one shared password, the hub runs only on one computer, and there's no HTTPS. For real use it needs individual teacher accounts (ideally Cal Poly single sign-on), hosting with HTTPS, encrypted storage for course materials and student work, and a privacy review.
+
+## Homework support
+
+Each course picks how Musty helps with homework and other graded work: **Explain concepts only**, **Guide students step by step** (the default), **Show a similar worked example**, or **Provide detailed help**. The choice goes into Musty's instructions. If Musty can't tell whether a question is graded, it asks, and treats it as graded until it knows.
+
+## Course materials
+
+In step 3 of the tutor setup, teachers add materials: a title, what Musty should use it for, and a file (drag and drop or Choose files) or a link. Musty reads the text of PDF, Word (.docx), PowerPoint (.pptx), text, Markdown and CSV files, and the page says which files it can read. It can't read images, scanned PDFs, old .doc files or links; links are only shown to Musty by title and address so it can point students to them. Files are saved in `data/materials/` on this computer, and only signed-in teachers can open them.
+
+## Activity results
+
+Each activity's page shows how many students started, finished and turned it in, and for each multiple-choice question how many got it right on the first try and the most common wrong answer. Questions fewer than 60% got right (with at least 3 students) are flagged for review. Picks are recorded as students answer, with a random id and no names. Written answers are only seen when work is turned in. Before any students take part, the page says so instead of showing numbers.
 
 ## How the tutors learn
 
@@ -87,6 +114,8 @@ Tutor Hub opens in its own window. Add `--browser` to open it in a browser tab i
 | The whole interface | `tutorhub/web/index.html` |
 | Student profiles, signal reading, the tutor's self-review | `tutorhub/learning.py` |
 | Canvas connection | `tutorhub/canvas.py` |
+| Teacher password and sessions | `tutorhub/auth.py` |
+| Course materials: saving files and reading their text | `tutorhub/materials.py` |
 | Activity builder (Claude prompts, schema, template) | `tutorhub/activities.py` |
 | Student activity page (R console, turn-in) | `tutorhub/web/activity.html` |
 | Built-in spreadsheet | `tutorhub/web/sheet.js` |
@@ -96,6 +125,3 @@ Tutor Hub opens in its own window. Add `--browser` to open it in a browser tab i
 - **Storage:** tutors and usage counts are saved in `data/hub.json`. Each student's chat history stays in their own browser.
 - **Privacy:** the server only listens on this computer (127.0.0.1). Every tutor reminds students not to share confidential or personal data.
 
-## Next step: course materials
-
-Each tutor already has a `materials` list, and `prompts.py` puts any materials into the tutor's instructions with a source-priority rule. The upload screen comes next (step 3 of the setup shows where it goes).

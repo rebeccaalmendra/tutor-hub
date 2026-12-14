@@ -71,8 +71,6 @@
     {
       "code": "BUS 497",
       "title": "People Analytics",
-      "kind": "live",
-      "label": "Live",
       "fit": "Connects HR questions, data, analysis and recommendations.",
       "activity": "Use a synthetic employee dataset to investigate a workforce question. Check AI-generated analysis and explain its limits.",
       "tutor": "bus-497-people-analytics"
@@ -80,8 +78,6 @@
     {
       "code": "BUS 3388",
       "title": "Training, Developing & Managing Employees",
-      "kind": "live",
-      "label": "Live",
       "fit": "Connects AI literacy with training design and continued skill development.",
       "activity": "Critique an AI-assisted training plan against learning objectives, accessibility and accuracy.",
       "tutor": "bus-3388-training"
@@ -89,16 +85,12 @@
     {
       "code": "BUS 3384",
       "title": "Human Resources Management",
-      "kind": "ready",
-      "label": "Ready to add",
       "fit": "A strong fit for recruitment, selection and HR operations topics.",
       "activity": "Compare interview questions against a job description for relevance, bias risks and appropriate human review."
     },
     {
       "code": "BUS 4489",
       "title": "Negotiation",
-      "kind": "selective",
-      "label": "Use selectively",
       "fit": "A standard AI module may not fit a simulation-heavy course.",
       "activity": "If the instructor sees value, use AI for post-simulation reflection while keeping negotiation human-led."
     }

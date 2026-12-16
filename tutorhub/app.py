@@ -4,7 +4,8 @@
     python3 -m tutorhub.app --browser   # always a browser tab
     python3 -m tutorhub.app --port 8790
 
-The page is served on 127.0.0.1, so only this computer can reach it.
+The page is served on 127.0.0.1, so only this computer can reach it. When a host
+such as Render sets PORT, it listens for outside visitors instead (see README).
 Tutors and usage counts are saved in data/hub.json. Chat history stays in the
 student's browser.
 """
@@ -927,7 +928,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Tutor Hub")
-    ap.add_argument("--port", type=int, default=8790)
+    ap.add_argument("--port", type=int, default=int(os.environ.get("PORT", 8790)))  # hosts like Render set PORT
     ap.add_argument("--browser", action="store_true", help="open in a browser tab instead of a window")
     ap.add_argument("--no-open", action="store_true", help="just run the server")
     args = ap.parse_args()
@@ -939,7 +940,10 @@ def main() -> None:
         folder = Handler.store.files.folder(mid)
         if time.time() - folder.stat().st_mtime > 86400:
             Handler.store.files.delete(mid)
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
+    # On a personal computer the hub only answers this computer. A host like Render sets PORT,
+    # and then the hub listens for outside visitors (the host adds HTTPS in front).
+    host = os.environ.get("HOST") or ("0.0.0.0" if os.environ.get("PORT") else "127.0.0.1")
+    server = ThreadingHTTPServer((host, args.port), Handler)
     url = f"http://127.0.0.1:{args.port}/"
     print(f"Tutor Hub running at {url}  (Claude {'connected' if has_credentials() else 'not connected: preview replies'})")
 

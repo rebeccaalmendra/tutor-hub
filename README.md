@@ -103,6 +103,16 @@ Tutor Hub opens in its own window. Add `--browser` to open it in a browser tab i
 - The app only answers on this computer (127.0.0.1). Students on other devices can't open its links yet; that needs it hosted on a server.
 - R assignments download webR (about 30 MB) the first time, so they need internet.
 
+## Put it online with Render (free)
+
+1. Sign in at [render.com](https://render.com) with GitHub.
+2. **New → Web Service**, pick `rebeccaalmendra/tutor-hub`.
+3. Language **Python**, build command `pip install -r requirements.txt`, start command `python -m tutorhub.app --no-open`.
+4. Under **Environment**, add `TUTOR_HUB_TEACHER_PASSWORD` (the teacher password). Optional: `ANTHROPIC_API_KEY` so Musty gives real answers; anyone with the link can then use it on your key.
+5. Choose the **Free** instance type and deploy. Render gives you a link ending in `.onrender.com`.
+
+On the free plan the site sleeps after 15 minutes with no visitors and takes about a minute to wake up. Changes made on the site (new tutors, activities, uploads) are lost when it restarts; the sample courses come back. Use sample data only.
+
 ## How it's built
 
 | Part | File |

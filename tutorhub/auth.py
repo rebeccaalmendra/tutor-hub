@@ -1,9 +1,8 @@
 """Teacher sign-in.
 
-The teacher password is checked here, on the server, never in the page. Set it with
-the TUTOR_HUB_TEACHER_PASSWORD environment variable. If that isn't set, the hub uses
-the prototype password, which is stored only as a salted hash below so it doesn't
-appear in the code or on the website.
+The teacher password is checked here, on the server, never in the page. The prototype
+uses one fixed password, stored only as a salted hash below so it doesn't appear in the
+code or on the website. No environment variable or other setting changes it.
 
 A correct password gives the browser a random session token in an HttpOnly cookie.
 Every teacher page and every course-management request checks that token.
@@ -14,12 +13,10 @@ from __future__ import annotations
 
 import hashlib
 import hmac
-import os
 import secrets
 import threading
 import time
 
-ENV_VAR = "TUTOR_HUB_TEACHER_PASSWORD"
 COOKIE = "th_teacher"
 SESSION_HOURS = 12
 
@@ -34,9 +31,6 @@ def _hash(password: str) -> str:
 
 
 def check_password(password: str) -> bool:
-    env = os.environ.get(ENV_VAR)
-    if env:
-        return hmac.compare_digest(password.encode(), env.encode())
     return hmac.compare_digest(_hash(password), _DEFAULT_HASH)
 
 

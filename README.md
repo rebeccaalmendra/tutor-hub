@@ -15,14 +15,7 @@ Every tutor follows the learning-assistant boundaries: it supports student reaso
 
 The teacher view asks for a password. The server checks it and protects every teacher page and every course-management request, so typing a teacher link or refreshing doesn't get around it. A correct password gives the browser a session cookie for 12 hours; restarting the hub signs everyone out.
 
-Set the password with an environment variable before starting the hub:
-
-```bash
-TUTOR_HUB_TEACHER_PASSWORD='choose-a-password' .venv/bin/python -m tutorhub.app      # Mac
-$env:TUTOR_HUB_TEACHER_PASSWORD='choose-a-password'; .venv\Scripts\python -m tutorhub.app   # Windows
-```
-
-If it isn't set, the hub uses the prototype password the team agreed on. It's stored only as a salted hash in `tutorhub/auth.py`, never in the page or in plain text.
+The password is fixed for the prototype (ask the team for it). It's stored only as a salted hash in `tutorhub/auth.py`, never in the page or in plain text. To change it, replace the hash there.
 
 **Before real teachers use it:** this is one shared password, the hub runs only on one computer, and there's no HTTPS. For real use it needs individual teacher accounts (ideally Cal Poly single sign-on), hosting with HTTPS, encrypted storage for course materials and student work, and a privacy review.
 

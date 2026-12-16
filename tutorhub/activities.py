@@ -29,7 +29,11 @@ TYPES = {
 }
 FORMATS = {"individual": "individually", "pairs": "in pairs", "groups": "in small groups (3-5)", "class": "as a whole class"}
 SETTINGS = {"class": "during class", "homework": "as homework", "online": "online / asynchronously"}
-LEVELS = {"intro": "introductory (first exposure)", "core": "core practice", "stretch": "stretch (challenge strong students)"}
+LEVELS = {  # shown to teachers as First look / Practice / Challenge
+    "intro": "first look: students are new to this topic, so build understanding step by step",
+    "core": "practice: students have learned the basics and are applying them",
+    "stretch": "challenge: students know this well and are ready to go further",
+}
 TECHNICAL = {"excel", "r"}
 SUBMIT = {"yes": "Students turn in their work at the end (answers, code or spreadsheet, and any files).",
           "no": "Practice only: nothing is turned in."}

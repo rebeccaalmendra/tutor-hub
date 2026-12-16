@@ -1,45 +1,4 @@
 {
-  "title": "Building AI readiness into the HR curriculum.",
-  "subtitle": "A practical roadmap for helping students use AI thoughtfully in HR, grounded in course goals, careful evaluation and human judgment.",
-  "program": "Management & Human Resources · Senior Project · Cal Poly",
-  "glance": "Tutor Hub brings useful AI skills into the Management and Human Resources concentration where they naturally fit. Each course gets a curriculum roadmap, ready-to-use learning activities and its own course-specific tutor, not an AI lesson in every class.",
-  "priorities": [
-    {
-      "title": "Live in BUS 497 and BUS 3388",
-      "text": "Students use Musty the Mustang and Claude-built activities every week."
-    },
-    {
-      "title": "Grounded in course materials",
-      "text": "Each tutor answers from the syllabus and readings its instructor approves."
-    },
-    {
-      "title": "Improving with every class",
-      "text": "Tutors review their own conversations and suggest updates for teachers to approve."
-    }
-  ],
-  "deliverables": [
-    {
-      "icon": "↗",
-      "title": "Curriculum roadmap",
-      "text": "Course pathways, learning outcomes and a map of where AI skills can be introduced, practiced and reinforced."
-    },
-    {
-      "icon": "▤",
-      "title": "Micro-curriculum toolkit",
-      "text": "Lesson plans, activities, synthetic cases, sample prompts, rubrics and faculty notes."
-    },
-    {
-      "icon": "✳",
-      "title": "Course learning assistant",
-      "text": "A limited, learning-first study companion grounded in instructor-approved materials. This is Tutor Hub.",
-      "link": "learn"
-    },
-    {
-      "icon": "☷",
-      "title": "Impact & implementation brief",
-      "text": "What each course uses, student and faculty feedback, limitations and next steps."
-    }
-  ],
   "competencies": [
     {
       "id": "fluency",
@@ -67,81 +26,10 @@
       "text": "Explain a tool's role, hear concerns and support adoption."
     }
   ],
-  "pathways": [
-    {
-      "code": "BUS 497",
-      "title": "People Analytics",
-      "fit": "Connects HR questions, data, analysis and recommendations.",
-      "activity": "Use a synthetic employee dataset to investigate a workforce question. Check AI-generated analysis and explain its limits.",
-      "tutor": "bus-497-people-analytics"
-    },
-    {
-      "code": "BUS 3388",
-      "title": "Training, Developing & Managing Employees",
-      "fit": "Connects AI literacy with training design and continued skill development.",
-      "activity": "Critique an AI-assisted training plan against learning objectives, accessibility and accuracy.",
-      "tutor": "bus-3388-training"
-    },
-    {
-      "code": "BUS 3384",
-      "title": "Human Resources Management",
-      "fit": "A strong fit for recruitment, selection and HR operations topics.",
-      "activity": "Compare interview questions against a job description for relevance, bias risks and appropriate human review."
-    },
-    {
-      "code": "BUS 4489",
-      "title": "Negotiation",
-      "fit": "A standard AI module may not fit a simulation-heavy course.",
-      "activity": "If the instructor sees value, use AI for post-simulation reflection while keeping negotiation human-led."
-    }
-  ],
-  "timeline": [
-    {
-      "when": "Week 1",
-      "title": "Align with the instructor",
-      "text": "Course goals, topics that stay human-led, and class time available."
-    },
-    {
-      "when": "Week 1",
-      "title": "Add course materials",
-      "text": "Syllabus, readings and frameworks the tutor answers from."
-    },
-    {
-      "when": "Week 2",
-      "title": "Set up the tutor",
-      "text": "Tone, rules and competencies; the teacher tests it before students do."
-    },
-    {
-      "when": "Week 2",
-      "title": "Launch activities",
-      "text": "Claude builds activities from each week's materials; the teacher publishes them."
-    },
-    {
-      "when": "Ongoing",
-      "title": "Review & improve",
-      "text": "Learning insights, turned-in work and tutor self-reviews guide updates."
-    }
-  ],
   "assistantRules": [
     "Use only instructor-approved course materials.",
     "Explain concepts plainly and ask guiding questions.",
     "Support practice, data interpretation and output evaluation.",
     "Identify course sources when possible; label general background."
-  ],
-  "assistantLimits": "The assistant is not an automated grader, HR decision-maker or replacement for instruction. Use synthetic or public teaching data only. Generated content can be inaccurate or biased; students should verify important claims and follow course policies.",
-  "interview": {
-    "intro": "Use these questions when bringing a new course onto Tutor Hub. Learn what students need, where AI fits and what should remain human-led.",
-    "questions": [
-      "What skills or learning objectives should students leave your course with?",
-      "Where, if anywhere, are AI tools already affecting HR work or course concepts?",
-      "Which AI-related skills would be useful here: workflow use, output evaluation, data analysis, privacy and fairness, or communication?",
-      "Which topics or decisions should remain human-led, and why?",
-      "What concerns do you have about accuracy, bias, privacy, academic integrity or student overreliance?",
-      "Would a short activity, case, reflection or course-specific assistant fit how this course is taught?",
-      "What course materials or learning objectives should the tutor be grounded in?",
-      "How much class time can go to AI activities each week?",
-      "What would convince you that the activity helped students learn?",
-      "Who else should we speak with, including graduates, employers or campus AI support staff?"
-    ]
-  }
+  ]
 }

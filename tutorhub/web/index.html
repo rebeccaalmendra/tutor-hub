@@ -298,60 +298,18 @@ input[type=range]{width:100%;accent-color:var(--poly)}
 .preview .msg{max-width:none}
 .preview .welcome h1{font-size:40px}
 
-/* ---------- project ---------- */
-.subnav{position:sticky;top:64px;z-index:6;display:flex;gap:4px;flex-wrap:wrap;padding:6px;margin:0 0 34px;width:max-content;max-width:100%;border-radius:14px}
-.subnav a{padding:8px 14px;border-radius:10px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;text-decoration:none;transition:all .2s}
-.subnav a:hover{color:var(--ink);background:var(--fill)}
-.subnav a.on{background:var(--on);color:var(--on-ink)}
-.psec{scroll-margin-top:140px;margin-bottom:70px}
-.psec > .eyebrow{margin-bottom:12px}
-.psec > h2{font-size:52px;line-height:.95;letter-spacing:-.05em;margin-bottom:12px}
-.psec > .sub{margin-bottom:26px;max-width:640px;font-size:14px}
-.banner{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:12px;border:1px solid #edda9f;background:var(--cream);color:#6b5210;font-size:13px;font-weight:500;margin-bottom:22px;max-width:820px}
-.glance{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
-.prio{display:flex;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
-.prio:first-of-type{border-top:0;padding-top:4px}
-.prio .num{font-family:var(--serif);font-size:28px;font-weight:500;letter-spacing:-.04em;line-height:1;color:var(--accent);width:38px;flex:none}
-.cards4{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
-.dcard{padding:24px;display:flex;flex-direction:column;gap:10px;transition:all .35s var(--ease);min-height:220px}
-.dcard.link{cursor:pointer;background:var(--poly);--ink:#fff;--muted:rgba(255,255,255,.74);--faint:rgba(255,255,255,.55);color:#fff}
-.dcard.link .ic{background:var(--gold-light);color:var(--poly-dark)}
-.dcard.link:hover{transform:translateY(-3px)}
-.dcard .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--cream);color:var(--accent);font-size:17px;margin-bottom:auto}
-.dcard h3{font-family:var(--serif);font-size:24px;font-weight:500;letter-spacing:-.035em;margin-top:28px}
-.comps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-.comp{padding:22px;display:flex;flex-direction:column;gap:8px;min-height:240px}
-.comp .num{font-family:var(--serif);font-size:56px;font-weight:500;letter-spacing:-.06em;color:var(--ink);line-height:.9;margin-bottom:auto}
-.comp h3{font-size:14.5px;line-height:1.25;margin-top:20px}
-.comp .who-uses{padding-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+/* ---------- shared bits ---------- */
 .mini{font-size:11.5px;font-weight:500;padding:3px 9px;border-radius:999px;background:var(--fill-2);color:var(--muted)}
 .dark .mini{background:rgba(255,255,255,.12);color:#fff}
 .filters{display:flex;gap:8px;margin-bottom:18px}
-.path{padding:24px 26px;display:grid;grid-template-columns:120px 1fr auto;gap:22px;align-items:start;margin-bottom:14px}
-.path .code{font-size:12.5px;font-weight:600;color:var(--muted);padding-top:8px}
-.path h3{font-family:var(--serif);font-size:30px;font-weight:500;letter-spacing:-.04em;margin-bottom:6px}
-.path .idea{margin-top:14px;padding:13px 15px;border-radius:12px;background:var(--fill);font-size:13.5px;line-height:1.5}
-.path .idea b{display:block;font-size:11.5px;font-weight:600;color:var(--accent);margin-bottom:4px}
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
 .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .badge.live{color:var(--poly);background:var(--sage)}
 .badge.ready{color:var(--muted);background:var(--fill-2)}
 .badge.selective{color:#8c690d;background:var(--cream)}
-.path-side{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
-.tline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
-.tline::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:var(--line-strong)}
-.tstep{padding:0 18px 0 0;position:relative}
-.tstep i{display:block;width:19px;height:19px;border-radius:50%;border:5px solid var(--card);outline:1.5px solid var(--poly);background:var(--gold);margin-bottom:18px}
-.tstep .when{font-size:12px;font-weight:600;color:var(--accent)}
-.tstep h3{font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:-.035em;margin:6px 0}
-.rules{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .check{display:flex;gap:12px;padding:12px 0;font-size:14.5px;line-height:1.45;border-top:1px solid var(--line)}
 .check:first-of-type{border-top:0}
 .check::before{content:"✓";color:var(--accent);font-weight:700}
-.qlist{counter-reset:q;list-style:none;margin:0;padding:0}
-.qlist li{counter-increment:q;display:flex;gap:16px;padding:15px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5}
-.qlist li:first-child{border-top:0}
-.qlist li::before{content:counter(q,decimal-leading-zero);font-family:var(--serif);font-weight:500;font-size:20px;letter-spacing:-.03em;color:var(--accent);width:30px;flex:none;line-height:1.2}
 .skills{display:flex;flex-wrap:wrap;gap:6px}
 .actcard{padding:14px;border-radius:12px;background:var(--fill);display:flex;flex-direction:column;gap:8px}
 .actcard b{font-family:var(--serif);font-size:19px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
@@ -447,7 +405,6 @@ input[type=range]{width:100%;accent-color:var(--poly)}
 .hard b{font-weight:600}
 .hard small{display:block;color:var(--faint);font-size:12px;margin-top:2px}
 @media (max-width:1240px){
-  .comps{grid-template-columns:repeat(3,1fr)}
   .kpi .n{font-size:76px}
 }
 @media (max-width:1000px){
@@ -458,25 +415,17 @@ input[type=range]{width:100%;accent-color:var(--poly)}
   .ed{grid-template-columns:1fr;height:auto}
   .bgrid,.agrid{grid-template-columns:1fr}
   .dash{grid-template-columns:1fr}
-  .tline{grid-template-columns:repeat(3,1fr);row-gap:28px}
-  .tline::before{display:none}
 }
 @media (max-width:860px){
   .ws{grid-template-columns:1fr;height:auto}
   .side{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;align-items:start}
   .side .note{grid-column:1/-1}
   .chat{height:72vh}
-  .glance,.rules{grid-template-columns:1fr}
   .dash{grid-template-columns:1fr}
-  .path{grid-template-columns:1fr auto}
-  .path .code{grid-column:1/-1;padding:0}
 }
 @media (max-width:760px){
   .hero-card{grid-template-columns:1fr;row-gap:28px;min-height:0}
-  .comps,.tline{grid-template-columns:1fr 1fr}
   .side{grid-template-columns:1fr}
-  .path{grid-template-columns:1fr}
-  .path-side{align-items:flex-start}
   .row2{grid-template-columns:1fr}
   .ins{grid-template-columns:1fr}
 }
@@ -495,7 +444,6 @@ input[type=range]{width:100%;accent-color:var(--poly)}
     </div>
     <button class="rbtn" data-go="learn" aria-label="Learn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><span class="tip">Learn</span></button>
     <button class="rbtn" data-go="teach" aria-label="Teach"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 2C8.4 2 5 5.2 5 9.3c0 1.9.7 3.4 1.8 4.6L6 21h8.5l.4-2.6h2.4c1 0 1.8-.8 1.8-1.8v-2.4l1.6-.6-1.6-3.4C18.9 5.6 16.2 2 12.5 2Z"/></svg><span class="tip">Teach</span></button>
-    <button class="rbtn" data-go="project" aria-label="Project"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg><span class="tip">Project</span></button>
   </div>
 </nav>
 
@@ -504,7 +452,6 @@ input[type=range]{width:100%;accent-color:var(--poly)}
   <a data-go="home">Home</a>
   <a data-go="learn">Learn</a>
   <a data-go="teach">Teach</a>
-  <a data-go="project">Project</a>
 </header>
 
 <main>
@@ -731,16 +678,6 @@ input[type=range]{width:100%;accent-color:var(--poly)}
     </div>
   </section>
 
-  <!-- PROJECT -->
-  <section class="view" id="v-project">
-    <div class="head" style="margin-bottom:22px">
-      <div><div class="eyebrow" id="pjProgram"></div><h1 id="pjTitle" style="max-width:860px"></h1><p class="lede" id="pjSub" style="margin:18px 0 0"></p></div>
-    </div>
-    <nav class="subnav glass" id="pjNav">
-      <a data-sec="overview" class="on">Overview</a><a data-sec="deliverables">Deliverables</a><a data-sec="competencies">Competencies</a><a data-sec="pathways">Course pathways</a><a data-sec="timeline">Going live</a><a data-sec="assistant">Learning assistant</a><a data-sec="interview">New courses</a>
-    </nav>
-    <div id="pjBody"></div>
-  </section>
 </main>
 
 <div class="toast glass" id="toast"></div>
@@ -776,7 +713,7 @@ const HW = {
 const hwKey = k => ({strict: "concepts", explain: "example"})[k] || (HW[k] ? k : "guide");  // older saved choices
 const TUTOR = "Musty the Mustang"; // every class tutor goes by this name
 const TEACHER_VIEWS = ["teach", "edit", "insights", "activities", "build", "actview"];
-let P = null; // project content (project.json)
+let P = null; // shared content from project.json: AI-readiness skills and the tutor boundaries
 const compTitle = id => P?.competencies.find(c => c.id === id)?.title || id;
 // Course colors. The first six are the originals; the rest sit well next to Cal Poly green and gold.
 const COLOR_NAMES = {"#e6bd50": "Gold", "#9fd1b4": "Mint", "#f3e3b5": "Cream", "#6fbf94": "Green", "#f4f1e6": "Sand", "#c9a646": "Old gold",
@@ -819,6 +756,7 @@ function md(src) {
 /* ---------- routing ---------- */
 function go(view, push = true) {
   if (view === "tutor" && !current) view = "learn";
+  if (!$("#v-" + view)) view = "home";  // unknown or removed pages, like an old #project link
   if (TEACHER_VIEWS.includes(view) && !S.teacher) { if (!$(".view.on")) go("home", false); return teacherGate(view); }
   $$(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + view));
   const nav = {tutor: "learn", edit: "teach", insights: "teach", activities: "teach", build: "teach", actview: "teach"}[view] || view;
@@ -826,7 +764,6 @@ function go(view, push = true) {
   if (view === "learn") renderLearn();
   if (view === "home" && P) renderHome();
   if (view === "teach") renderTeach();
-  if (view === "project") renderProject();
   if (view === "insights") renderInsights();
   if (view === "activities") renderActivities();
   if (push) history.replaceState(null, "", "#" + view + (view === "tutor" && current ? "/" + current.id : view === "insights" && insCourse ? "/" + insCourse : view === "actview" && actId ? "/" + actId : ""));
@@ -1584,62 +1521,6 @@ $("#v-insights").addEventListener("click", async e => {
   }
 });
 
-/* ---------- project ---------- */
-function renderProject() {
-  $("#pjProgram").textContent = P.program; $("#pjTitle").textContent = P.title; $("#pjSub").textContent = P.subtitle;
-  const tutorFor = code => S.courses.find(c => c.code.replace(/\s/g, "").toUpperCase() === code.replace(/\s/g, "").toUpperCase());
-  const paths = P.pathways;
-  $("#pjBody").innerHTML = `
-  <section class="psec" id="sec-overview">
-    <div class="glance">
-      <div class="card glass"><div class="eyebrow" style="margin-bottom:12px">The project at a glance</div><p class="lede" style="font-size:17px;max-width:none;margin:0">${esc(P.glance)}</p></div>
-      <div class="card glass"><div class="eyebrow" style="margin-bottom:12px">Where it stands</div>${P.priorities.map((x, i) => `<div class="prio"><div class="num">0${i + 1}</div><div><h3>${esc(x.title)}</h3><div class="sub">${esc(x.text)}</div></div></div>`).join("")}</div>
-    </div>
-  </section>
-  <section class="psec" id="sec-deliverables">
-    <div class="eyebrow">Deliverables</div><h2>What Tutor Hub includes</h2><p class="sub">A connected set of practical resources for faculty and students.</p>
-    <div class="cards4">${P.deliverables.map(d => `<div class="dcard glass ${d.link ? "link" : ""}" ${d.link ? `data-go="${d.link}"` : ""}><div class="ic">${esc(d.icon)}</div><h3>${esc(d.title)}</h3><div class="sub">${esc(d.text)}</div>${d.link ? `<div class="tiny" style="margin-top:auto">Open Tutor Hub →</div>` : ""}</div>`).join("")}</div>
-  </section>
-  <section class="psec" id="sec-competencies">
-    <div class="eyebrow">Competencies</div><h2>Five capabilities to grow</h2><p class="sub">Transferable skills for using AI responsibly in people-centered work. Each tutor lists which ones it practices.</p>
-    <div class="comps">${P.competencies.map((k, i) => { const users = S.courses.filter(c => (c.competencies || []).includes(k.id)); return `<div class="comp glass"><div class="num">0${i + 1}</div><h3>${esc(k.title)}</h3><div class="sub" style="font-size:13px">${esc(k.text)}</div><div class="who-uses">${users.length ? users.map(c => `<span class="mini">${esc(c.code)}</span>`).join("") : `<span class="tiny">No tutor yet</span>`}</div></div>`; }).join("")}</div>
-  </section>
-  <section class="psec" id="sec-pathways">
-    <div class="eyebrow">Course pathways</div><h2>Where AI skills fit</h2><p class="sub">How each course in the concentration builds AI skills.</p>
-    ${paths.map(x => { const t = tutorFor(x.code); return `<div class="path glass"><div class="code">${esc(x.code)}</div><div><h3>${esc(x.title)}</h3><div class="sub">${esc(x.fit)}</div><div class="idea"><b>Activity idea</b>${esc(x.activity)}</div></div><div class="path-side">${t ? `<button class="btn" data-open-tutor="${esc(t.id)}">Open tutor →</button>` : `<button class="btn" data-setup="${esc(x.code)}">Set up tutor</button>`}</div></div>`; }).join("")}
-  </section>
-  <section class="psec" id="sec-timeline">
-    <div class="eyebrow">Going live</div><h2>How a course goes live</h2><p class="sub">From first conversation to students using it, in about two weeks.</p>
-    <div class="card glass" style="padding:30px 28px"><div class="tline">${P.timeline.map(t => `<div class="tstep"><i></i><div class="when">${esc(t.when)}</div><h3>${esc(t.title)}</h3><div class="sub" style="font-size:13px">${esc(t.text)}</div></div>`).join("")}</div></div>
-  </section>
-  <section class="psec" id="sec-assistant">
-    <div class="eyebrow">Learning assistant</div><h2>Clear boundaries, built in</h2><p class="sub">Every tutor in Tutor Hub is set up to follow these rules.</p>
-    <div class="rules">
-      <div class="card glass"><h3 style="margin-bottom:8px">How it works</h3>${P.assistantRules.map(t => `<div class="check">${esc(t)}</div>`).join("")}</div>
-      <div class="card glass dark"><h2 style="margin-bottom:12px;font-size:40px;letter-spacing:-.045em">People stay at the center.</h2><p class="sub" style="font-size:15px;line-height:1.6">${esc(P.assistantLimits)}</p><p class="sub" style="margin-top:16px">${S.connected ? `Tutors answer with <b>${esc(S.model)}</b>.` : `Claude isn't connected yet, so tutors give preview replies. Run <code>ant auth login</code> (or set <code>ANTHROPIC_API_KEY</code>) and restart to turn them on.`}</p></div>
-    </div>
-  </section>
-  <section class="psec" id="sec-interview">
-    <div class="eyebrow">New courses</div><h2>Onboarding a new course</h2><p class="sub">${esc(P.interview.intro)}</p>
-    <div class="card glass"><div class="card-h"><span class="tiny">${P.interview.questions.length} questions</span><button class="btn" id="copyQs">Copy questions</button></div><ol class="qlist">${P.interview.questions.map(q => `<li>${esc(q)}</li>`).join("")}</ol></div>
-  </section>`;
-}
-$("#pjNav").addEventListener("click", e => { const a = e.target.closest("[data-sec]"); if (!a) return; $("#sec-" + a.dataset.sec).scrollIntoView({behavior: "smooth"}); });
-window.addEventListener("scroll", () => {
-  if (!$("#v-project").classList.contains("on")) return;
-  let cur = "overview"; $$(".psec").forEach(s => { if (s.getBoundingClientRect().top < 200) cur = s.id.slice(4); });
-  $$("#pjNav a").forEach(a => a.classList.toggle("on", a.dataset.sec === cur));
-}, {passive: true});
-$("#pjBody").addEventListener("click", e => {
-  const o = e.target.closest("[data-open-tutor]"); if (o) openTutor(o.dataset.openTutor);
-  const su = e.target.closest("[data-setup]"); if (su) {
-    const x = P.pathways.find(p => p.code === su.dataset.setup);
-    openEditor.prefill = {code: x.code, title: x.title, description: x.fit, activity: {title: x.activity.split(".")[0], steps: x.activity}};
-    openEditor(null);
-  }
-  if (e.target.closest("#copyQs")) navigator.clipboard.writeText(P.interview.questions.map((q, i) => `${i + 1}. ${q}`).join("\n")).then(() => toast("Interview questions copied"));
-});
-
 /* ---------- misc ---------- */
 window.addEventListener("hashchange", () => { const [v, id] = location.hash.slice(1).split("/"); if (v === "tutor" && id && id !== current?.id) openTutor(id); else if (v === "actview" && id && id !== actId) openAct(id); else if (v && !$("#v-" + v)?.classList.contains("on") && !["edit", "build", "actview"].includes(v)) go(v, false); });
 let tt; function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("on"), 2600); }
@@ -1652,7 +1533,7 @@ let tt; function toast(t) { const el = $("#toast"); el.textContent = t; el.class
   else if (view === "insights" && id) { insCourse = id; go("insights", false); }
   else if (view === "actview" && id) openAct(id);
   else if (view === "build") go("activities", false);
-  else go(["learn", "teach", "project", "activities"].includes(view) ? view : "home", false);
+  else go(["learn", "teach", "activities"].includes(view) ? view : "home", false);
 })();
 </script>
 </body>

@@ -8,7 +8,6 @@ A hub of course tutors. Teachers set up a tutor for their class in three short s
 
 - **Learn:** students pick a class (shown by course code first), see its **Class activities** at the top of the screen, and study with its tutor: ask, explain, quiz, flashcards, check my work, case study, summarize, **evaluate AI output**, and the instructor's **course activity**, run one step at a time.
 - **Teach** (password protected): a dashboard of tutors with usage, study-mode mix and **skill coverage**, a three-step tutor setup with a live test chat, **course materials**, and activities **grouped by course** with **results** for each one.
-- **Project:** the roadmap from the team's curriculum hub: overview and priorities, deliverables, the five AI-readiness competencies, course pathways (with a button to open or set up each tutor), timeline, learning-assistant boundaries and the faculty interview guide.
 
 Every tutor follows the learning-assistant boundaries: it supports student reasoning, isn't a grader or HR decision-maker, names course sources and labels general background, and uses synthetic or public data only.
 
@@ -119,7 +118,7 @@ Tutor Hub opens in its own window. Add `--browser` to open it in a browser tab i
 | Activity builder (Claude prompts, schema, template) | `tutorhub/activities.py` |
 | Student activity page (R console, turn-in) | `tutorhub/web/activity.html` |
 | Built-in spreadsheet | `tutorhub/web/sheet.js` |
-| Project page content (overview, competencies, pathways, timeline, interview guide). Edit this to update the page | `tutorhub/web/project.json` |
+| The five AI-readiness skills and the tutor boundaries shown in tutor setup | `tutorhub/web/project.json` |
 
 - **Model:** Claude Opus 5.5 with adaptive thinking. If it declines a request, the API retries it on a fallback model.
 - **Storage:** tutors and usage counts are saved in `data/hub.json`. Each student's chat history stays in their own browser.
